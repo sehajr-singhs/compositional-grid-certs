@@ -1,0 +1,34 @@
+{
+  "title": "c9d: soundness and regression checks for the Gershgorin row-sum h_upper",
+  "checks": {
+    "soundness": "h_upper(box) >= h(x) for x sampled inside the box, many widths",
+    "physics_regression": "E = 0 for Psi = eps*Delta, so the bound must stay EXACT",
+    "tightening": "new q must dominate the old Frobenius q componentwise"
+  },
+  "arms": {
+    "physics": {
+      "soundness_checks": 48000,
+      "soundness_violations": 0,
+      "min_slack_h_upper_minus_h_exact": 0.093108624,
+      "degenerate_box_max_abs_error": 0.0,
+      "bound_is_exact": true,
+      "new_q_minus_old_q_min": 0.0,
+      "points_with_usable_q_new": 2000,
+      "points_with_usable_q_old": 2000,
+      "n_points": 2000
+    },
+    "neural": {
+      "soundness_checks": 48000,
+      "soundness_violations": 0,
+      "min_slack_h_upper_minus_h_exact": 0.692284318,
+      "degenerate_box_max_abs_error": 3.52883417433,
+      "bound_is_exact": false,
+      "new_q_minus_old_q_min": -0.524192,
+      "points_with_usable_q_new": 2000,
+      "points_with_usable_q_old": 1981,
+      "n_points": 2000
+    }
+  },
+  "soundness_pass": true,
+  "physics_exactness_pass": true
+}

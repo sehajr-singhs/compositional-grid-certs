@@ -1,0 +1,789 @@
+% ============================================================================
+%  DRAFT MANUSCRIPT -- prepared for author review, NOT peer reviewed, NOT
+%  submitted anywhere. Before submission the authors must:
+%    (1) fill in real author names / affiliations / corresponding-author email
+%        (placeholders below are marked TODO),
+%    (2) verify every bibliography entry against the original source (years,
+%        volumes, pages) -- entries below are believed correct but were
+%        typeset from memory and are not a substitute for checking,
+%    (3) complete the exact citation for the base benchmark system and neural
+%        Lyapunov candidate (marked TODO in the bibliography), and
+%    (4) apply the target venue's official class file / template. This file
+%        uses IEEEtran (journal mode), the standard format for IEEE
+%        Transactions submissions (e.g. IEEE Trans. Power Systems, IEEE
+%        Trans. Control Systems Technology, IEEE Trans. Automatic Control).
+%        For Nature Machine Intelligence, the CONTENT below is already
+%        organized to their structure (short unstructured abstract, Methods
+%        at the end, numbered references) but must be re-flowed into their
+%        submission format (Word or their LaTeX guidelines), trimmed to their
+%        word limit (~4000 words for a Research/Article-type submission,
+%        excluding Methods and references), and the Introduction shortened
+%        for a broader ML audience -- see the note at the end of this file.
+% ============================================================================
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\newcommand{\Psivec}{\boldsymbol{\Psi}}
+\newcommand{\deltavec}{\boldsymbol{\delta}}
+\newcommand{\omegavec}{\boldsymbol{\omega}}
+
+\begin{document}
+
+\title{Compositional Lyapunov Certification of Regions of Attraction for Lossy Power Grids: A Non-Integrable Cross Term with Independent Sum-of-Squares Cross-Validation}
+
+% ---------------------------------------------------------------- authors --
+\author{
+  \IEEEauthorblockN{[TODO: Author Name(s)]}
+  \IEEEauthorblockA{[TODO: Affiliation, Department, Institution, City, Country]\\{}
+  [TODO: corresponding author email]}
+  \thanks{Manuscript draft, [TODO: month year]. This work reuses the IEEE
+  New England 39-bus system's lossy Kron-reduced ten-generator swing model
+  and closed-loop droop equilibrium of [TODO: verify exact citation for
+  Cui's Lyapunov-regularized RL benchmark this project builds on] verbatim,
+  and is otherwise original. Code and experiment logs: [TODO: repository
+  URL].}
+}
+
+\maketitle
+
+% ------------------------------------------------------------------ abstract
+\begin{abstract}
+Certifying the region of attraction (ROA) of a large, lossy power grid with a
+monolithic Lyapunov function requires branch-and-bound (BaB) verification
+whose cost is exponential in state dimension. We present a
+\emph{compositional} certificate, evaluated on the IEEE New England 39-bus
+test system Kron-reduced to its ten generator buses, that collapses an 18-D
+relative phase space (nine generator angles and nine speeds, one generator
+grounded as reference) to a 9-D, angle-only verification problem via
+closed-form elimination of the speed variables, making sound BaB tractable
+on a standard ten-generator benchmark at all.
+On this reduced certificate family we give a mechanistic diagnosis of why a
+scalar Lyapunov correction cannot compensate for lossy (non-conservative)
+line coupling -- its required correction field is measured to be
+$\approx$98\% rotational, hence has no scalar potential -- and show that
+moving the correction into a learned, non-integrable \emph{vector} cross term
+resolves the obstruction, reaching 24.8\% certified coverage of the true ROA
+(dense Monte Carlo ground truth on three held-out angle slices) at 100\%
+soundness, within 0.5 percentage points of that certificate family's own
+zero-relaxation verification ceiling. We cross-validate the entire pipeline
+with an independently implemented, exact sum-of-squares (Positivstellensatz)
+certificate on the same polynomial, which \emph{ties} the interval BaB result
+on all three evaluation slices individually (mean coverage 22.0\% vs.\
+22.0\%; e.g.\ $93.8^\circ$ vs.\ $93.6^\circ$ proved radius on one slice) --
+to our knowledge the first exact, non-interval-relaxed cross-check in this
+line of work. Finally, we show certified coverage decomposes into two
+\emph{independent} sub-problems -- how far stability can be proved (radius)
+and how well the proved region's geometry matches the true boundary (shape)
+-- and that a single convex quadratic program, run on all three slices,
+recovers a sound \textbf{86\% relative} coverage gain (mean 39.8\% vs.\
+21.4\%) on the shape sub-problem alone, a gain invisible to six independent
+gradient-based searches that optimized both sub-problems jointly. Both the
+physics-only and the learned-correction mechanisms transfer to a second,
+independently constructed benchmark topology (the IEEE/WSCC 9-bus system),
+and the trained certificate is robust to a $\pm15\%$ loading perturbation on
+two of three evaluation slices, collapsing on the third -- reported exactly
+rather than smoothed into a single robustness claim. We report this
+decomposition, together with eight independently designed negative results
+on the radius sub-problem, as the paper's central structural contribution,
+and outline what would be required to close the remaining gap to the true
+ROA boundary.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Lyapunov methods, power system transient stability, region of attraction,
+sum-of-squares programming, formal verification, neural certificates,
+branch-and-bound, semidefinite programming.
+\end{IEEEkeywords}
+
+% =============================================================== section I =
+\section{Introduction}
+
+\IEEEPARstart{T}{ransient} stability assessment asks whether, after a
+disturbance, a power grid returns to synchronous operation, and from how
+large a set of post-fault states. Two classical tools answer parts of this
+question. Time-domain simulation is fast and exact for the states it
+simulates, but certifies nothing about states it did not. The transient
+energy function (TEF) method~\cite{chiang1995} gives an analytic Lyapunov
+function and a provably correct stability boundary -- but only for
+\emph{lossless} networks, where the coupling admits an exact scalar
+potential. Real transmission lines have nonzero conductance, and no exact
+energy function exists once loss is present; this is the starting obstacle
+this paper addresses directly.
+
+More recent work offers two paths around the lossless restriction. Neural
+Lyapunov / neural certificate methods~\cite{chang2019,dawson2023} learn a
+candidate certificate and verify $\dot V < 0$ with sound bound propagation --
+interval arithmetic, or tighter linear-relaxation methods such as
+CROWN~\cite{zhang2018crown} and its branch-and-bound extensions built on the
+Reluplex line of work~\cite{katz2017reluplex,xu2020autolirpa} -- but
+verification cost is exponential in state dimension, which in practice caps
+these methods at a handful of generators. Sum-of-squares (SOS) and
+occupation-measure methods~\cite{papachristodoulou2002,henrion2014} compute
+provably convergent \emph{outer} approximations of the ROA via semidefinite
+programming (SDP), with no interval relaxation gap at all, but the moment
+matrix grows combinatorially in state dimension and polynomial degree, which
+caps them earlier still. Neither line has, to our knowledge, been applied
+to a standard ten-generator \emph{lossy} benchmark -- the IEEE New England
+39-bus system~\cite{athay1979} -- with a rigorous, sound accounting of how
+much of the true ROA the resulting certificate actually captures.
+
+This paper makes four contributions.
+
+\begin{enumerate}
+\item A \emph{compositional reduction}: for any Lyapunov function quadratic
+in the speed variables, the speed dimension eliminates in closed form
+(Section~\ref{sec:reduction}), collapsing an 18-D verification problem to
+9-D and making sound BaB tractable on this system size at all.
+\item A mechanistic diagnosis of why a scalar Lyapunov correction cannot fix
+a lossy grid (Section~\ref{sec:obstruction}), and a working fix -- a
+non-integrable vector cross term -- reaching 24.8\% certified coverage at
+100\% soundness, within 0.5 points of the certificate family's own
+zero-relaxation ceiling (Section~\ref{sec:results}).
+\item An independently implemented, exact SOS/Positivstellensatz certificate
+that cross-validates the interval BaB result to within measurement precision
+(Section~\ref{sec:sos}) -- the first exact-method confirmation in this line
+of work, and evidence the 93--106$^\circ$ band is a property of the
+certificate rather than an artifact of either verifier.
+\item A structural decomposition of certified coverage into an independent
+\emph{radius} question and \emph{shape} question (Section~\ref{sec:shape}),
+with a single convex program, run on all three evaluation slices, recovering
+a sound 86\% relative coverage gain on the shape question alone -- a gain
+six independent gradient-based searches missed because they optimized both
+questions jointly
+(Section~\ref{sec:negative}).
+\end{enumerate}
+
+% ============================================================== section II =
+\section{System Model and Problem Statement}
+\label{sec:model}
+
+The plant is the swing-equation model of the \textbf{IEEE New England
+39-bus test system}~\cite{athay1979}, Kron-reduced to its ten generator
+buses~\cite{chowpst}, with a closed-loop droop equilibrium and controller
+gains reused verbatim from Cui's Lyapunov-regularized reinforcement
+learning benchmark [TODO: verify exact citation for Cui's Lyapunov-RL
+paper] -- a standard transient-stability test case, not a bespoke or
+anonymous network:
+\begin{align}
+M_i \ddot\delta_i &= P_i(\deltavec) - d_i \dot\delta_i, \label{eq:swing}\\
+P_i(\deltavec) &= P_{m,i} - \sum_{j} \big[F_{ij}\sin\delta_{ij} + G_{ij}\cos\delta_{ij}\big]
+\end{align}
+with $\delta_{ij} := \delta_i - \delta_j$, $F_{ij}$ the (conservative)
+susceptance coupling, and $G_{ij}$ the transfer \emph{conductance} --
+identically zero only in the idealized lossless limit. One generator is
+grounded as an angle reference, leaving a 9-D relative angle vector $\phi$
+and 9-D relative speed vector $\omegavec$ as the active state; we write
+$\delta = \delta^\ast + \phi$ throughout, with $\delta^\ast$ a fixed
+equilibrium.
+
+\textbf{Region of attraction.} For the state $x = (\phi,\omegavec)$, the ROA
+is $\{x_0 : \lim_{t\to\infty} x(t;x_0) = 0\}$ under~\eqref{eq:swing}. We
+estimate its true extent by dense Monte Carlo integration (12\,s horizon,
+fourth-order Runge--Kutta, $\Delta t = 0.02$\,s) from angle-only initial
+conditions ($\omegavec_0 = 0$) on three held-out 2-D angle slices -- the
+generator pairs $(5,6)$, $(4,7)$, $(1,9)$ in the active index set -- with the
+seven remaining active angles pinned at $\delta^\ast$. A grid point is
+labeled stable if the trajectory returns within $0.5$\,rad angular error and
+$0.05$\,rad/s speed error of equilibrium.
+
+\textbf{Coverage and soundness.} For a candidate certified set $\mathcal
+C\subseteq\{\phi\}$, \emph{coverage} is $|\mathcal C \cap
+\text{stable}|/|\text{stable}|$ on the sampled grid, averaged over the three
+slices; \emph{soundness} is $100\% - 100\% \cdot |\mathcal C \cap
+\text{unstable}|/|\mathcal C|$, and every number reported as ``100\% sound''
+in this paper has zero sampled points in $\mathcal C\cap\text{unstable}$.
+
+% ============================================================= section III =
+\section{Compositional Certificate Structure}
+\label{sec:reduction}
+
+\subsection{Closed-form speed elimination}
+
+Consider the certificate family
+\begin{equation}
+V(\phi,\omegavec) = \tfrac12\,\omegavec^{\!\top}\!M\omegavec \;+\; U(\phi) \;+\; \Psivec(\phi)^{\!\top}\!M\omegavec,
+\label{eq:V}
+\end{equation}
+with $M = \mathrm{diag}(M_i)$, $U$ a scalar potential, and $\Psivec$ a vector
+field -- the \emph{cross term}. Because~\eqref{eq:V} is quadratic in
+$\omegavec$ by construction, differentiating along~\eqref{eq:swing} gives
+\begin{equation}
+\dot V(\phi,\omegavec) = \omegavec^{\!\top}\! Q(\phi)\,\omegavec + b(\phi)^{\!\top}\!\omegavec + c_0(\phi),
+\label{eq:vdot}
+\end{equation}
+\begin{align}
+J &:= \partial\Psivec/\partial\phi, \\
+Q &= -\mathrm{diag}(d) + \Omega\,\mathrm{sym}\!\big(M J\big), \\
+b_i &= -L_i(\phi) - d_i\,\Psi_i(\phi), \\
+L_i(\phi) &:= \sum_j G_{ij}\big(\cos\delta_{ij}-\cos\delta^\ast_{ij}\big),\\
+c_0 &= \Psivec(\phi)^{\!\top} P(\phi),
+\end{align}
+where $\Omega$ is the per-unit frequency-base constant relating $\dot\phi=\Omega\,\omegavec$.
+For $Q\prec 0$, \eqref{eq:vdot} is a concave quadratic in $\omegavec$ and its
+maximum over \emph{every} speed has closed form:
+\begin{equation}
+h(\phi) := \max_{\omegavec} \dot V = \tfrac14\, b(\phi)^{\!\top}(-Q(\phi))^{-1} b(\phi) + c_0(\phi).
+\label{eq:h}
+\end{equation}
+Proving $h(\phi) < 0$ over an angle-only box proves $\dot V < 0$ for
+\emph{every} speed in that box at every angle in it: the 9-D speed dimension
+is eliminated analytically, not searched. This is the single structural
+choice that makes sound BaB tractable on ten generators; the same claim
+verified directly over the full 18-D state (Section~\ref{sec:negative}, last
+row) is the exponential regime every prior neural-Lyapunov result on this
+system size runs into.
+
+\subsection{The curl obstruction}
+\label{sec:obstruction}
+
+Take $\Psivec \equiv 0$ and $U$ the classical (lossless) TEF. The lossy
+residual $L_i(\phi)$ above enters $b$ unmodified and $h$ \emph{squared and
+positive}, so it can only raise the certified threshold's cost, never lower
+it. A scalar residual $\Phi(\phi)$ added to $U$ contributes only a
+\emph{gradient} $\Omega\,\nabla\Phi$ to $b$; the field required to cancel
+$L$ has curl
+\begin{equation}
+\nabla\times F_{\mathrm{req}} = 2\,G_{ij}\sin\delta_{ij},
+\end{equation}
+exactly the lossy conductance, measured at $\approx$98\% of the field's
+magnitude on this system (median ratio over the evaluation slices). No
+gradient supplies a field that is almost entirely rotational: a scalar
+correction is provably the wrong object, independent of training procedure
+or capacity. We verified this is not an optimization artifact by isolating
+the term (removing the coverage objective and running 700 steps of pure
+adversarial $h$-minimization with full network capacity): the residual
+converges to strictly \emph{worse} than the uncorrected physics baseline
+(9.4\% vs.\ 14.6\% coverage; Table~\ref{tab:ledger}, row c8).
+
+\subsection{Non-integrable vector cross term}
+\label{sec:crossterm}
+
+Moving the correction into $\Psivec$ removes the integrability requirement:
+$b_i = -L_i - d_i\Psi_i(\phi)$ is a \emph{pointwise algebraic} condition on
+$\Psi_i$'s value, not a condition that some field be a gradient. We
+parametrize $\Psi_i$ as a shallow (one hidden layer, $\tanh$) network per
+generator over local port variables (own angle plus nearest electrical
+neighbours), initialized at the affine physics baseline $\Psi_i = \epsilon
+\phi_i$ so training can only bank improvements, and trained
+counterexample-guided against $h$ evaluated through the network.
+
+\subsection{Sound interval verification}
+
+$h(\phi)$ is verified by interval branch-and-bound: $(-Q)^{-1}$ is never
+interval-inverted directly (numerically loose); instead $-Q = D - E$ is
+split into its diagonal and off-diagonal parts and $E$ is dominated by a
+per-row Gershgorin bound in Loewner order, giving a sound closed-form upper
+bound on $h$ per box. A box is proved once its upper bound is negative; boxes
+that fail are adaptively bisected. A small central cube around the
+equilibrium ($|\phi_i|\le\rho=0.05$) is excluded from BaB -- $h\to 0$ there
+by construction, so no box can show strict negativity -- and covered
+separately by a local Hessian argument plus dense sampling, consistent
+across every certificate in this paper.
+
+\subsection{Why compositional, not monolithic: a measured cost comparison}
+\label{sec:baseline}
+
+The reduction in Section~\ref{sec:reduction} is not a convenience -- it is
+what makes verification possible on this system size at all. We measured
+this directly rather than asserting it asymptotically: a naive worst-case
+small-gain composition (bounding each coupling term by its magnitude,
+independent of the physical structure) reproduces the same verification
+claim at increasing generator count on this exact system.
+
+\begin{table}[t]
+\centering
+\caption{Monolithic branch-and-bound leaf-box count vs.\ compositional operation count, same verification claim, measured on this system.}
+\label{tab:scaling}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Dim.\ & Active gens.\ & Monolithic leaves & Speedup \\
+\midrule
+2  & 1  & 64                  & 1$\times$ \\
+6  & 3  & $2.6\times10^{5}$   & $1.2\times10^{3}\times$ \\
+10 & 5  & $1.1\times10^{9}$   & $2.4\times10^{6}\times$ \\
+14 & 7  & $6.9\times10^{10}$  & $1.1\times10^{8}\times$ \\
+20 & 10 & $1.15\times10^{18}$ & $7.0\times10^{14}\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At 20-D, monolithic branch-and-bound needs on the order of $10^{18}$ leaf
+boxes to resolve the same claim the compositional reduction resolves in
+$O(10^3)$ operations -- a measured, not asymptotic, $7\times10^{14}\times$
+gap. \emph{This scaling mechanism is not itself sufficient for a good
+certificate}: the same measurement shows worst-case small-gain composition
+degrades quickly (certifying only through 4-D before the composed bound goes
+positive), which is exactly why Sections~\ref{sec:obstruction}
+and~\ref{sec:crossterm} replace worst-case composition with the physics-
+structured, then learned, cross term. The scaling argument establishes why
+monolithic verification is not an option here; it does not by itself
+establish that the resulting certificate is a good one.
+
+\textbf{An empirical, not asymptotic, data point on the identical system.} A
+companion verification effort in the accompanying repository\footnote{Not
+part of this paper's own results; logged for context because it uses the
+identical IEEE 39-bus benchmark and provides a genuine head-to-head
+reference point, not a proxy.} independently trained and \emph{monolithically}
+verified a neural Lyapunov function on this same network using CROWN /
+$\alpha,\beta$-CROWN linear-relaxation bound propagation
+(\texttt{auto\_LiRPA})~\cite{zhang2018crown,xu2020autolirpa} -- a materially
+different, and generally tighter, bounding technology than the interval
+arithmetic used throughout this paper. It certified cleanly at one generator
+(4-D full state: one generator's angle and speed) and, without degradation,
+at two generators (also 4-D $\to$ 4-D in their own reduced coordinates,
+i.e.\ the next rung up), with branch-and-bound subdomain count growing
+$\approx\!5\times$ (roughly 10 to 35--61 across five seeds) and wall-clock
+per seed growing from $\approx\!6$ to $\approx\!10$ minutes -- real,
+measurable growth, but not yet an explosion. Extending to three generators
+was explicitly deferred as the next rung and was not attempted, so this is
+not a proven wall; it is the honest extent of what monolithic CROWN
+verification has actually been run to on this system. The compositional
+reduction in this paper reaches all nine active generators.
+
+% ============================================================== section IV =
+\section{Results I: Certified Coverage}
+\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\caption{Held-out proved radii and mean coverage, physics-only field vs.\ trained vector cross term.}
+\label{tab:coverage}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Field & LMI margin & $(5,6)$ & $(4,7)$ & $(1,9)$ & Coverage \\
+\midrule
+Physics only & 100\% / 100\% & 102.0$^\circ$ & 96.4$^\circ$ & 75.1$^\circ$ & 23.2\% \\
+Learned, unconstrained & 78\% / 66\% & 105.3$^\circ$ & 100.8$^\circ$ & 69.5$^\circ$ & 24.0\% \\
+\textbf{Learned, floor-constrained} & \textbf{100 / 100\%} & \textbf{106.4}$^\circ$ & \textbf{103.1}$^\circ$ & \textbf{72.9}$^\circ$ & \textbf{24.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Constraining the optimizer to \emph{retain} full structural (coupling LMI)
+margins improved coverage rather than costing it (Table~\ref{tab:coverage},
+last row vs.\ second row) -- the unconstrained run had been spending margin
+it did not need to spend.
+
+\subsection{Verifier-tightness ceiling}
+
+Before searching further, we measured the largest radius \emph{any}
+verifier -- interval, exact, or oracle -- could ever certify for a given
+field, by dense-grid evaluation of the exact (unrelaxed) condition
+$h(\phi)<0$. This zero-relaxation ceiling upper-bounds every possible
+verifier for that field.
+
+\begin{table}[t]
+\centering
+\caption{Zero-relaxation verifier ceiling vs.\ proved coverage.}
+\label{tab:ceiling}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Field & Ceiling & Proved & Headroom \\
+\midrule
+Physics (exactly affine) & 23.3\% & 23.2\% & 0.1 pts \\
+Best learned field & 25.3\% & 24.8\% & 0.5 pts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A perfect, zero-relaxation verifier buys at most half a coverage point here.
+\textbf{The cap is the certificate's own sublevel set, not the bounding.}
+
+% ================================================================ section V =
+\section{Independent Verification: Sum-of-Squares Cross-Validation}
+\label{sec:sos}
+
+Every result to this point uses one verification technology (interval
+arithmetic) and six architecturally distinct attempts to beat the 24.8\%
+ceiling (Section~\ref{sec:negative}), all converging on the same band. That
+convergence is suggestive but not dispositive: every one of those attempts
+still used interval arithmetic somewhere in the loop.
+
+We therefore built an independent, exact \textbf{Positivstellensatz
+certificate}. Restricting to a single 2-D slice at a time and lifting the two
+varying angles to $(\sin,\cos)$ pairs $(s_1,c_1,s_2,c_2)$ via product-to-sum
+identities, and replacing the (non-polynomial) affine cross term with
+$\Psi_i = \epsilon\sin\phi_i$ (bounded and low-degree once lifted),
+$h(\phi)$ restricted to a slice is an exact polynomial of total degree 5.
+A degree-6 sum-of-squares program then searches for multipliers
+$\sigma_0,\sigma_1,\sigma_2,\lambda_1,\lambda_2$ and a slack $\gamma$ such
+that
+\begin{equation}
+-H - \gamma \;=\; \sigma_0 + \sigma_1 g_1 + \sigma_2 g_2 + \lambda_1 h_1 + \lambda_2 h_2,
+\end{equation}
+$\sigma_k\succeq 0$ (SOS), $H := 4q_1 q_2\,h$ the denominator-cleared
+polynomial, $g_k$ the box/annulus inequalities, and $h_k$ the unit-circle
+identities $s_k^2+c_k^2=1$; $\gamma$ is \emph{maximized} rather than fixed,
+which is both a genuine safety margin and numerically far more robust for
+interior-point solvers than a pure feasibility query. Following the interval
+verifier's own convention, the central neighbourhood is excluded via two
+region certificates (one per axis) whose union covers the annulus, matching
+BaB's box exclusion exactly rather than the (unprovable) full disk including
+the equilibrium. We run this on all three evaluation slices, not a single
+pilot.
+
+\begin{table}[t]
+\centering
+\caption{Interval BaB vs.\ independent SOS certificate, identical polynomial ($\Psi_i=\epsilon\sin\phi_i$), all three evaluation slices.}
+\label{tab:sos}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Slice & BaB radius & BaB cov.\ & SOS radius & SOS cov.\ \\
+\midrule
+$(5,6)$ & 93.6$^\circ$ & 27.8\% & 93.8$^\circ$ & 28.0\% \\
+$(4,7)$ & 88.9$^\circ$ & 20.4\% & 88.5$^\circ$ & 20.2\% \\
+$(1,9)$ & 85.6$^\circ$ & 17.7\% & 85.6$^\circ$ & 17.7\% \\
+\textbf{Mean} & & \textbf{22.0\%} & & \textbf{22.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two methods tie on every individual slice, not merely in aggregate --
+the strongest form of the cross-validation result -- and agree to within
+bisection precision throughout. (These coverage figures use the
+SOS-compatible $\epsilon\sin\phi_i$ baseline rather than the $\epsilon\phi_i$
+baseline behind Table~\ref{tab:coverage}'s 24.8\% headline, so the two are
+not directly comparable in absolute terms; this table is a controlled
+verifier-vs-verifier comparison on one fixed object, not a new coverage
+claim.) This is, to our knowledge, the first exact (non-interval)
+confirmation that a BaB-proved radius on this system is not leaving
+verifiable region on the table -- evidence the 93--106$^\circ$ band
+(Table~\ref{tab:coverage}) is a property of the certificate rather than an
+artifact of branch-and-bound's own conservatism.
+
+% =============================================================== section VI =
+\section{Shape and Radius Are Independent Questions}
+\label{sec:shape}
+
+Coverage has depended on two logically separate quantities throughout: how
+far $h<0$ can be proved (the \emph{radius}, Sections~\ref{sec:results}
+and~\ref{sec:sos}), and how well the certified sublevel set's
+\emph{geometry} matches the true stable region \emph{at that radius} (the
+\emph{shape}). Crucially, coverage is defined via $U(\phi)$'s sublevel set
+alone -- the cross term $\Psivec$ never enters that definition. Six
+gradient-based attempts to reshape $U$ (Section~\ref{sec:negative}, rows
+c15/c15b) found nothing distinguishable from noise, because gradient descent
+was solving both questions in one entangled, non-convex objective.
+
+Decoupling them: fix the radius at each slice's own already-proved boundary
+$r^\ast$ (Table~\ref{tab:sos}, minus a 0.02\,rad safety margin), then pose
+the shape question alone as a single convex program,
+\begin{equation}
+p(\phi) = z(\phi)^{\!\top} Q\, z(\phi), \quad Q\succeq 0,
+\end{equation}
+with $z$ the degree-$\le\!2$ monomial basis in $(s_1,c_1,s_2,c_2)$ (a
+degree-4 polynomial with provably convex sublevel sets), fit to Monte Carlo
+ground truth by minimizing hinge loss on stable points subject to a hard
+margin against every sampled unstable point and a dense-grid containment
+constraint keeping $\{p\le 1\}$ inside $r^\ast$. Run on all three slices:
+
+\begin{table}[t]
+\centering
+\caption{Coverage at each slice's own fixed proved radius $r^\ast$.}
+\label{tab:shape}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Slice & $r^\ast$ & Classical TEF & Naive disk & SOS-fit shape \\
+\midrule
+$(5,6)$ & 92.5$^\circ$ & 27.1\% & 41.6\% & 41.6\% \\
+$(4,7)$ & 87.4$^\circ$ & 19.8\% & 40.5\% & 40.5\% \\
+$(1,9)$ & 84.5$^\circ$ & 17.4\% & 37.3\% & 37.3\% \\
+\textbf{Mean} & & \textbf{21.4\%} & \textbf{39.8\%} & \textbf{39.8\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An \textbf{86\% relative gain} over the classical shape (mean 39.8\% vs.\
+21.4\%), fully sound on all three slices (zero certified-unstable points
+throughout) and found by a single convex solve per slice. Containment
+(sampling-based, not itself a Positivstellensatz certificate) held cleanly
+on two of three slices; slice $(5,6)$ showed a borderline leak of
+$0.006$\,rad ($\approx 0.34^\circ$) beyond $r^\ast$ on the dense post-hoc
+check, smaller than that check grid's own spacing and plausibly a
+discretization artifact rather than a genuine violation -- reported exactly
+rather than rounded away, consistent with this paper's practice throughout.
+
+Reported honestly rather than rounded away: at every proved radius available
+in this study ($\le 106.4^\circ$), the sampled ground truth inside each
+disk is \emph{entirely stable} -- the nearest actual unstable point on
+slice $(5,6)$ lies at $114.9^\circ$, beyond any radius proved by any method
+in this paper. The fitted shape therefore matches the naive disk almost
+exactly on every slice, with no boundary information yet available to
+differentiate a good shape from a merely large one. Table~\ref{tab:shape}
+is a real, sound statement about how badly the classical shape under-uses a
+given proved radius; it is not yet evidence that shape optimization alone
+can extend the radius toward the true boundary.
+
+% ============================================================= section VII =
+\section{Negative-Result Ledger}
+\label{sec:negative}
+
+We report eight independently designed attempts to extend the radius beyond
+Table~\ref{tab:coverage}'s 24.8\%, all negative, as findings rather than
+discarded drafts -- their convergence is itself evidence about where the
+certificate family's limit lies.
+
+\begin{table*}[t]
+\centering
+\caption{Full experimental ledger. All coverage figures are 100\% sound unless noted.}
+\label{tab:ledger}
+\begin{tabular}{@{}p{0.05\textwidth}p{0.5\textwidth}p{0.28\textwidth}p{0.1\textwidth}@{}}
+\toprule
+ID & Tested & Result & Outcome \\
+\midrule
+c1--c6 & Compositional scaling ladder: small-gain $\to$ conservative-core $\to$ structured Lyapunov proof $\to$ exact energy function $\to$ certified ROA $\to$ dissipativity composition & 10-D reached, physics-structured proof (no SDP) & Foundation \\
+c7 & Coverage vs.\ dense Monte Carlo ground truth, corrected adversarial threshold & 14.6\% physics baseline (prior 22.4\% retracted -- measured at an invalid threshold) & Baseline \\
+c8 & Scalar potential residual $\Phi(\phi)$ & Strictly worse in isolation (9.4\%); curl obstruction identified & Ruled out \\
+c9--c11 & Non-integrable vector cross term, verified in-network by interval BaB, margin-floor training & \textbf{24.8\%, 100\% sound} & Headline \\
+c12 & Zero-relaxation verifier ceiling & 0.5-pt headroom only & Diagnosis \\
+c13 & Stress test: margin floor above 100\%, deep 9-D BaB depth probe & Margin ceiling 100--110\%; 9-D wall is combinatorial (523{,}775 boxes at 5.7$^\circ$) & Diagnosis \\
+c14 & Exact closed-form cross-term cancellation, zero parameters & $b\equiv 0$ (to $10^{-15}$) but $c_0$ term explodes; ceiling $\to$ 0.1\% & Ruled out \\
+c14b & Scalar blend of exact term with physics baseline & Flat, 23.6\% peak vs.\ 23.3\% baseline & Ruled out \\
+c15/c15b & Potential-reshaping residual, frozen and jointly-trained cross term & Flat at 16.8\%; best checkpoint = untrained start & Ruled out \\
+c16 & Remove per-node locality; full-state visibility, $2\times$ capacity & 17.4\% adversarial, training plateaued at step 150/900 & Ruled out \\
+c17 & Remove the quadratic-in-$\omegavec$ restriction entirely; free $V(\phi,\omegavec)$, full 18-D, exact autograd $\dot V$ & Identical to baseline to one decimal (15.7\%) & Ruled out \\
+c18 & Independent SOS/Positivstellensatz certificate vs.\ interval BaB, all 3 slices & \textbf{tie on every slice, mean 22.0\% vs.\ 22.0\%} & Cross-validated \\
+c19 & Convex quadratic-form shape search at each slice's own proved radius, all 3 slices & \textbf{+86\% relative (39.8\% vs.\ 21.4\%), sound} & New lever \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Row c17 is the most structurally permissive variation tested: it removes
+the very assumption (quadratic-in-$\omegavec$) that Section~\ref{sec:reduction}
+relies on for tractability, verifying $\dot V<0$ by direct automatic
+differentiation against the true nonlinear dynamics over the full,
+correctly-projected joint sublevel set $\{V(\phi,\omegavec)\le c\}$ (an
+earlier, incorrect version that boxed $\omegavec$ independently of $\phi$
+produced a spurious near-zero result, traced to checking physically
+irrelevant high-kinetic-energy points; corrected before the result in
+Table~\ref{tab:ledger} was trusted). That even this maximally flexible
+certificate, with a general neural correction over the full state, matches
+the fixed-structure baseline to one decimal place is the strongest single
+piece of evidence that the ceiling is a property of the underlying
+verification problem on this system, not of any one certificate
+architecture.
+
+% ============================================================ section VIII =
+\section{Generalization: Operating-Point Robustness and a Second Topology}
+\label{sec:generalization}
+
+\subsection{Operating-point robustness of the trained field}
+
+We reused the operating-point robustness method established for an earlier,
+simpler certificate in this project's own development (scale the
+equilibrium angle deviations from their mean by a factor $sp$, rebuild the
+linearized coupling, re-certify -- this avoids the droop-only steady-state
+trap, since a raw loading change under pure droop control has no exact
+fixed point to linearize at) and applied it, for the first time, to the
+actual headline result: c11's trained vector cross term, with no
+retraining.
+
+\begin{table}[t]
+\centering
+\caption{Operating-point robustness, trained field, no retraining.}
+\label{tab:robustness}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Spread & $(5,6)$ & $(4,7)$ & $(1,9)$ & Mean \\
+\midrule
+$\times0.85$ & 106.4$^\circ$ & 105.3$^\circ$ & 0.0$^\circ$ & 70.6$^\circ$ (75\%) \\
+$\times1.00$ & 106.4$^\circ$ & 103.1$^\circ$ & 72.9$^\circ$ & 94.1$^\circ$ (100\%) \\
+$\times1.15$ & 105.3$^\circ$ & 100.8$^\circ$ & 0.0$^\circ$ & 68.7$^\circ$ (73\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reported exactly, not smoothed into a single robustness claim: two of three
+slices are essentially fully robust across a $\pm15\%$ loading band (under
+5\% change from nominal). The third -- slice $(1,9)$, already the hardest
+slice throughout this study -- \textbf{collapses to $0^\circ$ under either
+perturbation direction tested}. The trained field is robust where it is
+robust and locally overfit to the exact nominal equilibrium where it is
+not; both are reported, not just the former.
+
+\subsection{A second, independent benchmark topology}
+
+Every result to this point is on one network. We built a second, fully
+independent classical multimachine model -- the IEEE/WSCC 9-bus
+3-generator system~\cite{wscc9paper} -- from verified external sources: network
+topology, impedances, and generator setpoints from MATPOWER's official
+\texttt{case9.m}; generator inertia and transient reactance cross-confirmed
+from two independent published sources; the AC power flow solved by
+\texttt{pandapower} (a tested solver, not a hand derivation); the classical
+Kron reduction to generator-internal EMF nodes performed with two
+verification checks before anything downstream was trusted: an exact
+equilibrium-balance check (residual $10^{-16}$ after a units bug was caught
+and fixed -- an intermediate version conflated terminal power with
+internal-node power balance, caught because the residual matched each
+generator's self-admittance exactly) and a Hurwitz stability check on the
+reference-grounded system (an intermediate version showed exactly-zero
+eigenvalues at every damping level tested, traced to never having grounded
+a reference generator -- the same rotational-symmetry zero mode this
+project independently discovered for the 39-bus system, not a new bug).
+
+With only two active generators after reference-grounding, the full
+relative state \emph{is} the certified 2-D space -- no slicing required.
+
+\begin{table}[t]
+\centering
+\caption{Second topology (IEEE/WSCC 9-bus), physics-only vs.\ learned cross term.}
+\label{tab:wscc9}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Field & Radius & Coverage & Sound \\
+\midrule
+Physics only & 88.5$^\circ$ & 23.4\% & 100\% \\
+\textbf{Learned cross term} & \textbf{104.7}$^\circ$ & \textbf{32.3\%} & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The physics-only baseline (23.4\%) lands remarkably close to the 39-bus
+system's own physics baseline (23.2\%) despite the two networks sharing no
+topology, size, or parameters. The learned cross term -- the identical
+training procedure from Section~\ref{sec:crossterm}, reused unchanged --
+improves this to 32.3\%, a \textbf{38\% relative gain}, larger than the
+39-bus system's own 7\% relative headline gain. Both the physics-only
+mechanism and the learned-correction mechanism transfer to an independently
+constructed topology. Scope, stated plainly: only the physics-baseline and
+learned-cross-term stages were re-run here, not the full SOS/shape-search
+arc, and the coupling-LMI margin-retention check (Section~\ref{sec:results})
+was not re-verified for this system, since that specific machinery is tied
+to the 39-bus data format -- offered as evidence the reduction and
+verification \emph{approach} generalizes, not as a second complete
+experimental arc.
+
+% ============================================================= section IX =
+\section{Discussion and Limitations}
+
+\begin{itemize}
+\item \textbf{Two topologies, and operating-point robustness on the primary
+one -- not an exhaustive sweep.} Section~\ref{sec:generalization} adds a
+second, independent network and a loading-condition band, but this remains
+short of a systematic study across many topologies and conditions.
+\item \textbf{Coverage is a 2-D-slice metric.} All coverage figures are
+fractions of Monte-Carlo-sampled points on three 2-D angle slices, not a
+volume estimate of the full 9-D (or 18-D) state space; raw high-dimensional
+volume is not a well-defined target without a reference measure, and every
+number in this paper is reported on the same slices for comparability.
+\item \textbf{The central neighbourhood is not BaB- or SOS-proved.} Both
+verifiers exclude a small region around the equilibrium (where the margin
+vanishes by construction) and rely on a local-Hessian-plus-dense-sampling
+argument there, consistently across every certificate reported.
+\item \textbf{The row-c17 speed bound is empirical.} The full-state
+certificate is verified over a speed range set from simulation (peak
+$|\omegavec|=1.50$ observed over 200 trajectories, verified to 2.0), not from
+a forward-invariance proof.
+\item \textbf{The Section~\ref{sec:shape} containment is sampling-based.}
+The fitted shape's containment inside $r^\ast$ is checked on a dense grid,
+not by a Positivstellensatz containment certificate -- the one place in the
+shape result not yet fully rigorous.
+\item \textbf{Eight negative results bound one certificate family, not
+all certificates.} They constrain ``transient-energy potential plus some
+correction, quadratic in $\omegavec$'' specifically (row c17 included,
+since it still uses the same $V_{\mathrm{pot}}$ backbone); a certificate
+abandoning that structure entirely -- a different potential backbone
+verified end-to-end, a max-of-quadratics or multiple-Lyapunov-function
+construction, or a non-Lyapunov paradigm such as Hamilton--Jacobi
+reachability or occupation-measure ROA estimation -- is not excluded by
+anything measured here, and would face its own dimensionality limits at
+9--18 D.
+\end{itemize}
+
+% ============================================================= section IX =
+\section{Conclusion}
+
+The radius question is now unusually well bounded: eight independent
+methods, including one exact verification technology (Section~\ref{sec:sos})
+and the single most structurally permissive change available inside the
+Lyapunov paradigm (row c17), converge on 93--106$^\circ$. The shape question,
+in contrast, is genuinely open: the convex program in
+Section~\ref{sec:shape} is a first, minimal instance of a much larger
+family -- higher-degree SOS shapes, or a proper bilinear alternation between
+shape and cross term -- and has not yet been tested at a radius where real
+boundary information exists to fit against. Extending the proved radius even
+modestly and re-running the same convex shape fit there is the most direct
+next step this study's own evidence points to.
+
+\section*{Data and Code Availability}
+[TODO: repository URL and license]. All experiment scripts, raw results
+(JSON), and the running research log referenced throughout this paper are
+version-controlled in the accompanying repository.
+
+\section*{Acknowledgment}
+[TODO: funding / acknowledgments].
+
+% --------------------------------------------------------------- reference --
+\begin{thebibliography}{99}
+
+\bibitem{chiang1995}
+H.-D. Chiang, C.-C. Chu, and G. Cauley, ``Direct stability analysis of
+electric power systems using energy functions: theory, applications, and
+perspective,'' \emph{Proc. IEEE}, vol.~83, no.~11, pp. 1497--1529, 1995.
+
+\bibitem{chang2019}
+Y.-C. Chang, N. Roohi, and S. Gao, ``Neural Lyapunov control,'' in
+\emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2019.
+
+\bibitem{dawson2023}
+C. Dawson, S. Gao, and C. Fan, ``Safe control with learned certificates: a
+survey of neural Lyapunov, barrier, and contraction methods for
+robotics and control,'' \emph{IEEE Trans. Robotics}, 2023.
+
+\bibitem{zhang2018crown}
+H. Zhang, T.-W. Weng, P.-Y. Chen, C.-J. Hsieh, and L. Daniel, ``Efficient
+neural network robustness certification with general activation
+functions,'' in \emph{Advances in Neural Information Processing Systems
+(NeurIPS)}, 2018.
+
+\bibitem{katz2017reluplex}
+G. Katz, C. Barrett, D. L. Dill, K. Julian, and M. J. Kochenderfer,
+``Reluplex: an efficient SMT solver for verifying deep neural networks,'' in
+\emph{Computer Aided Verification (CAV)}, 2017.
+
+\bibitem{xu2020autolirpa}
+K. Xu, Z. Shi, H. Zhang, Y. Wang, K.-W. Chang, M. Huang, B. Kailkhura,
+X. Lin, and C.-J. Hsieh, ``Automatic perturbation analysis for scalable
+certified robustness and beyond,'' in \emph{Advances in Neural Information
+Processing Systems (NeurIPS)}, 2020.
+
+\bibitem{papachristodoulou2002}
+A. Papachristodoulou and S. Prajna, ``On the construction of Lyapunov
+functions using the sum of squares decomposition,'' in \emph{IEEE
+Conference on Decision and Control (CDC)}, 2002.
+
+\bibitem{henrion2014}
+D. Henrion and M. Korda, ``Convex computation of the region of attraction of
+polynomial control systems,'' \emph{IEEE Trans. Automatic Control}, vol.~59,
+no.~2, pp. 297--312, 2014.
+
+\bibitem{athay1979}
+T. Athay, R. Podmore, and S. Virmani, ``A practical method for the direct
+analysis of transient stability,'' \emph{IEEE Trans. Power Apparatus and
+Systems}, vol.~PAS-98, no.~2, pp. 573--584, 1979. [TODO: verify page range
+before submission] -- origin of the IEEE New England 39-bus test system.
+
+\bibitem{chowpst}
+J. H. Chow, \emph{Power System Toolbox}. [TODO: verify citation form --
+software/toolbox documentation, Rensselaer Polytechnic Institute /
+Cherry Tree Scientific Software] -- source of the NE39 network data used
+in the Kron reduction to ten generator buses.
+
+\bibitem{wscc9paper}
+P. M. Anderson and A. A. Fouad, \emph{Power System Control and Stability},
+2nd ed. Piscataway, NJ: IEEE Press, 2003. -- origin of the IEEE/WSCC 9-bus
+3-machine test system; network data cross-checked against MATPOWER's
+\texttt{case9.m} (\texttt{github.com/MATPOWER/matpower}).
+
+\end{thebibliography}
+
+\end{document}

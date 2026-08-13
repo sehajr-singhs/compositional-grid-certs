@@ -1,0 +1,82 @@
+{
+  "slice": "10-D, generators [0, 3, 4, 6, 8]",
+  "eps": 0.3,
+  "construction": "transient energy + cross term; omega eliminated -> 5-D h(delta)<0",
+  "local_certificate": {
+    "hessian_max_eig_at_eq": -1.9094,
+    "negative_definite": true
+  },
+  "rigorous_bab": {
+    "radius_rad": 1.3,
+    "radius_deg": 74.48,
+    "proven": true,
+    "boxes": 339392,
+    "seconds": 200.7,
+    "note": "documented"
+  },
+  "documented_proof": {
+    "headline_radius_rad": 1.3,
+    "headline_radius_deg": 74.5,
+    "note": "tight per-box interval bounds; reproduce with run(run_bab=True, bab_radius=...)",
+    "ladder": [
+      {
+        "deg": 5.7,
+        "boxes": 40032,
+        "s": 54
+      },
+      {
+        "deg": 11.5,
+        "boxes": 67134,
+        "s": 80
+      },
+      {
+        "deg": 17.2,
+        "boxes": 72648,
+        "s": 79
+      },
+      {
+        "deg": 22.9,
+        "boxes": 52056,
+        "s": 80
+      },
+      {
+        "deg": 28.6,
+        "boxes": 62430,
+        "s": 107
+      },
+      {
+        "deg": 34.4,
+        "boxes": 97610,
+        "s": 67
+      },
+      {
+        "deg": 45.8,
+        "boxes": 82760,
+        "s": 67
+      },
+      {
+        "deg": 57.3,
+        "boxes": 141414,
+        "s": 82
+      },
+      {
+        "deg": 68.8,
+        "boxes": 257600,
+        "s": 140
+      },
+      {
+        "deg": 74.5,
+        "boxes": 339392,
+        "s": 201
+      }
+    ]
+  },
+  "certified_roa": {
+    "c_roa": 0.52964,
+    "min_angle_reach_deg": 37.56,
+    "median_angle_reach_deg": 47.2
+  },
+  "sampled_reach_deg": 74.5,
+  "honesty": "with tight per-box interval bounds the interval BaB now PROVES h<0 over the full sampled region (|phi_i|<=74.5 deg per machine): the earlier proven-vs-sampled gap was certifier looseness and is closed. V_dot<0 for all omega is a theorem over that region on the true lossy dynamics. Remaining honest caveats: single-machine box (not a joint sublevel set until intersected, which the ROA number does), one operating point (robustness is c3's separate result), and a fixed eps=0.3.",
+  "total_seconds": 10.0
+}

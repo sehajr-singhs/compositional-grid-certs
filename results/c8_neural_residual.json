@@ -1,0 +1,763 @@
+{
+  "title": "c8 localized neural residual vs pure-physics certificate, 10-gen lossy grid",
+  "setup": {
+    "eps": 0.15861,
+    "state_dim": 18,
+    "certification_dim": 9,
+    "coords": "relative (reference machine grounded, rotational mode quotiented)",
+    "residual": {
+      "n_local_mlps": 9,
+      "port_inputs": 4,
+      "hidden": 32,
+      "params": 11241,
+      "neighbours": [
+        [
+          2,
+          9,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          6,
+          3,
+          2
+        ],
+        [
+          5,
+          3,
+          2
+        ],
+        [
+          0,
+          9,
+          8
+        ],
+        [
+          0,
+          7,
+          9
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "zero_and_flat_at_equilibrium": "by construction (||u||^2 g(u))"
+    },
+    "eval_pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        9
+      ]
+    ],
+    "train_pairs": [
+      [
+        3,
+        4
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        9
+      ]
+    ],
+    "slice_radius": 2.6,
+    "grid_eval": 71,
+    "grid_train": 51
+  },
+  "hard_constraint": {
+    "rule": "c6/c3 coupling LMI: P>0, W=A^T P+P A<0, keeping >=50% of the pure-physics margins; enforced by bisection projection on gamma after every optimizer step",
+    "gamma": 1.0,
+    "P_min_physics": 0.128931,
+    "W_max_physics": -0.173466,
+    "P_min_neural": 0.128931,
+    "W_max_neural": -0.173466,
+    "P_margin_retained": 1.0,
+    "W_margin_retained": 1.0,
+    "feasible": true,
+    "hessian_respects_port_locality": true
+  },
+  "physics_arm": {
+    "c_ray": 1.19327,
+    "c_cal_train": 1.0206,
+    "c_cal_eval": 1.13745,
+    "c_adversarially_valid": 0.78309,
+    "worst_h_at_ray_threshold": 1.455465,
+    "ray_threshold_is_valid": false,
+    "ray_info": {
+      "c_barrier": 1.8872,
+      "c_hcross": 1.1933,
+      "frac_capped_by_h": 0.26
+    },
+    "thresholds": {
+      "ray_UNVALIDATED": {
+        "c": 1.19327,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 20.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 898,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3550
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 31.1,
+            "soundness_pct": 99.2,
+            "n_stable": 4154,
+            "n_certified": 1302,
+            "n_certified_unstable": 11,
+            "n_missed_safe": 2863
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 19.8,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 806,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3275
+          }
+        ],
+        "mean_coverage_pct": 23.7,
+        "min_soundness_pct": 99.2,
+        "n_certified_unstable": 11
+      },
+      "c7_protocol_UNVALIDATED": {
+        "c": 1.13745,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 19.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 855,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3593
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 29.5,
+            "soundness_pct": 99.9,
+            "n_stable": 4154,
+            "n_certified": 1226,
+            "n_certified_unstable": 1,
+            "n_missed_safe": 2929
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 18.6,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 760,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3321
+          }
+        ],
+        "mean_coverage_pct": 22.4,
+        "min_soundness_pct": 99.9,
+        "n_certified_unstable": 1
+      },
+      "adversarially_valid_heldout": {
+        "c": 0.78309,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 12.7,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 566,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3882
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 19.0,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 788,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3366
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 12.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 497,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3584
+          }
+        ],
+        "mean_coverage_pct": 14.6,
+        "min_soundness_pct": 100.0,
+        "n_certified_unstable": 0
+      },
+      "adversarially_valid_c7protocol": {
+        "c": 0.78309,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 12.7,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 566,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3882
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 19.0,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 788,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3366
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 12.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 497,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3584
+          }
+        ],
+        "mean_coverage_pct": 14.6,
+        "min_soundness_pct": 100.0,
+        "n_certified_unstable": 0
+      }
+    }
+  },
+  "neural_arm": {
+    "c_ray": 1.21206,
+    "c_cal_train": 1.03614,
+    "c_cal_eval": 1.10811,
+    "c_adversarially_valid": 0.78121,
+    "worst_h_at_ray_threshold": 1.427671,
+    "ray_threshold_is_valid": false,
+    "ray_info": {
+      "c_barrier": 1.9559,
+      "c_hcross": 1.2121,
+      "frac_capped_by_h": 0.2821
+    },
+    "thresholds": {
+      "ray_UNVALIDATED": {
+        "c": 1.21206,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 20.5,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 913,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3535
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 31.6,
+            "soundness_pct": 98.0,
+            "n_stable": 4154,
+            "n_certified": 1338,
+            "n_certified_unstable": 27,
+            "n_missed_safe": 2843
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 19.8,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 810,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3271
+          }
+        ],
+        "mean_coverage_pct": 24.0,
+        "min_soundness_pct": 98.0,
+        "n_certified_unstable": 27
+      },
+      "c7_protocol_UNVALIDATED": {
+        "c": 1.10811,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 18.7,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 831,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3617
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 28.6,
+            "soundness_pct": 99.9,
+            "n_stable": 4154,
+            "n_certified": 1191,
+            "n_certified_unstable": 1,
+            "n_missed_safe": 2964
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 17.8,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 726,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3355
+          }
+        ],
+        "mean_coverage_pct": 21.7,
+        "min_soundness_pct": 99.9,
+        "n_certified_unstable": 1
+      },
+      "adversarially_valid_heldout": {
+        "c": 0.78121,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 12.7,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 566,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3882
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 18.9,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 786,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3368
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 12.1,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 494,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3587
+          }
+        ],
+        "mean_coverage_pct": 14.6,
+        "min_soundness_pct": 100.0,
+        "n_certified_unstable": 0
+      },
+      "adversarially_valid_c7protocol": {
+        "c": 0.78121,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 12.7,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 566,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3882
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 18.9,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 786,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3368
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 12.1,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 494,
+            "n_certified_unstable": 0,
+            "n_missed_safe": 3587
+          }
+        ],
+        "mean_coverage_pct": 14.6,
+        "min_soundness_pct": 100.0,
+        "n_certified_unstable": 0
+      }
+    }
+  },
+  "vdot_adversarial": {
+    "physics": {
+      "n_points": 1486,
+      "worst_h_found": -0.0,
+      "holds": true
+    },
+    "neural": {
+      "n_points": 1490,
+      "worst_h_found": -2e-06,
+      "holds": true
+    }
+  },
+  "headline": {
+    "baseline_coverage_pct": 14.6,
+    "neural_coverage_pct": 14.6,
+    "c7_reported_baseline_pct": 22.4,
+    "absolute_gain_pct_points": 0.0,
+    "relative_gain_x": 1.0,
+    "uncertified_fraction_reclaimed_pct": 0.0,
+    "physics_unvalidated_pct": 22.4,
+    "neural_unvalidated_pct": 21.7,
+    "c7_reported_but_unvalidated_note": "c7's 22.4% used a ray/PEBS threshold at which the physics certificate has h up to +1.46 inside its own claimed region, so it was never a V_dot-decreasing set; the validated physics baseline is lower",
+    "soundness_pct": 100.0,
+    "certified_unstable_points": 0,
+    "held_out_baseline_pct": 14.6,
+    "held_out_neural_pct": 14.6,
+    "held_out_soundness_pct": 100.0
+  },
+  "model_selection": {
+    "best_step": 0,
+    "best_train_coverage": 0.1495,
+    "final_c_ambition": 0.7831
+  },
+  "train_history": [
+    {
+      "step": 0,
+      "c_amb": 0.7831,
+      "loss": 21.2142,
+      "L_cov": 0.8457,
+      "L_h": 0.141428,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 50,
+      "c_amb": 0.7831,
+      "loss": 1.0307,
+      "L_cov": 0.8592,
+      "L_h": 0.001144,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 100,
+      "c_amb": 0.7204,
+      "loss": 0.9579,
+      "L_cov": 0.8617,
+      "L_h": 0.000641,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 150,
+      "c_amb": 0.6628,
+      "loss": 1.0484,
+      "L_cov": 0.8631,
+      "L_h": 0.001235,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 200,
+      "c_amb": 0.6628,
+      "loss": 0.9415,
+      "L_cov": 0.8743,
+      "L_h": 0.000448,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 250,
+      "c_amb": 0.6098,
+      "loss": 1.1828,
+      "L_cov": 0.8781,
+      "L_h": 0.002032,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 300,
+      "c_amb": 0.561,
+      "loss": 1.0307,
+      "L_cov": 0.8949,
+      "L_h": 0.000905,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 350,
+      "c_amb": 0.4748,
+      "loss": 0.9592,
+      "L_cov": 0.903,
+      "L_h": 0.000375,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 400,
+      "c_amb": 0.4368,
+      "loss": 0.9374,
+      "L_cov": 0.911,
+      "L_h": 0.000176,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 450,
+      "c_amb": 0.4368,
+      "loss": 1.0743,
+      "L_cov": 0.9213,
+      "L_h": 0.00102,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 500,
+      "c_amb": 0.4368,
+      "loss": 1.2772,
+      "L_cov": 0.9218,
+      "L_h": 0.002369,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 550,
+      "c_amb": 0.4019,
+      "loss": 1.2447,
+      "L_cov": 0.9184,
+      "L_h": 0.002175,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 600,
+      "c_amb": 0.3697,
+      "loss": 1.598,
+      "L_cov": 0.9233,
+      "L_h": 0.004498,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 650,
+      "c_amb": 0.3402,
+      "loss": 1.0171,
+      "L_cov": 0.9328,
+      "L_h": 0.000562,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 700,
+      "c_amb": 0.2879,
+      "loss": 1.3081,
+      "L_cov": 0.939,
+      "L_h": 0.00246,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 750,
+      "c_amb": 0.2649,
+      "loss": 1.0601,
+      "L_cov": 0.9502,
+      "L_h": 0.000733,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 800,
+      "c_amb": 0.2437,
+      "loss": 1.2054,
+      "L_cov": 0.9501,
+      "L_h": 0.001702,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 850,
+      "c_amb": 0.2063,
+      "loss": 0.9862,
+      "L_cov": 0.9608,
+      "L_h": 0.000169,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 900,
+      "c_amb": 0.2063,
+      "loss": 1.3615,
+      "L_cov": 0.961,
+      "L_h": 0.00267,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 950,
+      "c_amb": 0.2063,
+      "loss": 0.996,
+      "L_cov": 0.9587,
+      "L_h": 0.000249,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 1000,
+      "c_amb": 0.2063,
+      "loss": 1.5397,
+      "L_cov": 0.963,
+      "L_h": 0.003845,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 1050,
+      "c_amb": 0.2063,
+      "loss": 1.1252,
+      "L_cov": 0.9595,
+      "L_h": 0.001104,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 1100,
+      "c_amb": 0.2063,
+      "loss": 1.55,
+      "L_cov": 0.9578,
+      "L_h": 0.003948,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 1150,
+      "c_amb": 0.2063,
+      "loss": 1.3246,
+      "L_cov": 0.956,
+      "L_h": 0.002457,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    },
+    {
+      "step": 1199,
+      "c_amb": 0.1746,
+      "loss": 1.5215,
+      "L_cov": 0.9644,
+      "L_h": 0.003714,
+      "gamma": 1.0,
+      "best_cov": 0.1495
+    }
+  ],
+  "protocol": "net trained on 6 Monte-Carlo slices DISJOINT from the 3 evaluation slices; threshold calibrated on training slices only. c7 calibrated its own c_sound on the evaluation slices, so the baseline is if anything the generous arm. The physics control was re-run through this identical pipeline rather than quoted from c7.",
+  "caveats": "h_theta<0 verified by dense sampling + PGD adversarial search, NOT by rigorous CROWN/interval BaB through the MLP (that is the next rung; c5 proved the BaB machinery works on the analytic h). Coverage on 2-D angle slices, not raw 18-D volume. Fault model is a perturbed initial condition, not a line-fault admittance model. The LMI hard constraint is a condition at the equilibrium; large-signal decrease is the h_theta<0 condition, checked separately.",
+  "seconds": 1105.8
+}

@@ -1,0 +1,9 @@
+{
+  "title": "c22: learned vector cross-term, WSCC 9-bus, second independent topology",
+  "physics_deg": 88.5,
+  "physics_cov_pct": 23.4,
+  "learned_deg": 104.7,
+  "learned_cov_pct": 32.3,
+  "n_certified_unstable": 0,
+  "seconds": 164.5
+}

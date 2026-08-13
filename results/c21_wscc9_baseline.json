@@ -1,0 +1,21 @@
+{
+  "title": "c21: physics-only baseline, WSCC 9-bus system, second independent topology",
+  "eps": 0.02,
+  "n": 3,
+  "REF": 0,
+  "ACTIVE": [
+    1,
+    2
+  ],
+  "proved_radius_rad": 1.5441,
+  "proved_radius_deg": 88.5,
+  "c_certified": 0.27991,
+  "coverage": {
+    "coverage_pct": 23.4,
+    "soundness_pct": 100.0,
+    "n_stable": 4537,
+    "n_certified": 1061,
+    "n_certified_unstable": 0
+  },
+  "seconds": 13.9
+}

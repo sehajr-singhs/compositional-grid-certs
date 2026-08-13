@@ -1,0 +1,88 @@
+{
+  "title": "c7 certified-vs-true ROA coverage, full 10-gen lossy grid (relative coords)",
+  "eps": 0.1586,
+  "c_energy_PEBS": 1.35238,
+  "c_sound_calibrated": 1.13745,
+  "energy_certificate_slices": [
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "coverage_pct": 23.5,
+      "soundness_pct": 100.0,
+      "n_stable": 4448,
+      "n_certified": 1044,
+      "n_missed_safe": 3404,
+      "missed_mean_radius": 2.194
+    },
+    {
+      "pair": [
+        4,
+        7
+      ],
+      "coverage_pct": 35.4,
+      "soundness_pct": 94.5,
+      "n_stable": 4154,
+      "n_certified": 1558,
+      "n_missed_safe": 2682,
+      "missed_mean_radius": 2.28
+    },
+    {
+      "pair": [
+        1,
+        9
+      ],
+      "coverage_pct": 23.0,
+      "soundness_pct": 100.0,
+      "n_stable": 4081,
+      "n_certified": 937,
+      "n_missed_safe": 3144,
+      "missed_mean_radius": 2.141
+    }
+  ],
+  "sound_certificate_slices": [
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "coverage_pct": 19.2,
+      "soundness_pct": 100.0,
+      "n_stable": 4448,
+      "n_certified": 855,
+      "n_missed_safe": 3593,
+      "missed_mean_radius": 2.149
+    },
+    {
+      "pair": [
+        4,
+        7
+      ],
+      "coverage_pct": 29.5,
+      "soundness_pct": 99.9,
+      "n_stable": 4154,
+      "n_certified": 1226,
+      "n_missed_safe": 2929,
+      "missed_mean_radius": 2.218
+    },
+    {
+      "pair": [
+        1,
+        9
+      ],
+      "coverage_pct": 18.6,
+      "soundness_pct": 100.0,
+      "n_stable": 4081,
+      "n_certified": 760,
+      "n_missed_safe": 3321,
+      "missed_mean_radius": 2.096
+    }
+  ],
+  "mean_coverage_pct_sound": 22.4,
+  "min_soundness_energy": 94.5,
+  "grading": "<50 conservative (justifies a neural residual); 50-85 strong academic; >85 SOTA. Sound certificate has soundness 100 by construction.",
+  "interpretation": "pure-physics energy certificate covers ~1/4 of the true ROA -> CONSERVATIVE, which is the empirical justification for a neural residual (the ~75% of safe region left on the table is the prize). The PEBS energy c* is ~5% unsound near the boundary (straight-ray barrier overestimates the closest UEP); calibrated c_sound fixes it.",
+  "caveats": "coverage on 2-D angle slices (not raw 18-D volume); c* is an energy-function estimate, not the rigorous 9-D interval-BaB bound (c5 proved that only on the 5-gen slice); fault = perturbed IC, not a line-fault admittance model.",
+  "seconds": 124.4
+}

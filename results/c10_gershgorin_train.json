@@ -1,0 +1,567 @@
+{
+  "title": "c10 Gershgorin-aware training of the vector cross term, 10-gen lossy grid",
+  "premise": "c9 trained against the exact h while certification reads the interval relaxation h_upper. c10 trains against the relaxation itself: a differentiable per-row Gershgorin slack penalty plus a soft h_upper over uniform box covers of the training slices.",
+  "protocol_note": "slice balancing is worst-case over the SIX TRAINING slices, in both the loss and model selection. The three evaluation slices, including (1,9) which c9's field lost, are never trained on or selected by, so any recovery there is a generalisation test rather than a fit.",
+  "setup": {
+    "eps": 0.15861,
+    "state_dim": 18,
+    "certification_dim": 9,
+    "params": 1297,
+    "neighbours": [
+      [
+        2,
+        9,
+        0
+      ],
+      [
+        1,
+        9,
+        0
+      ],
+      [
+        4,
+        5,
+        6
+      ],
+      [
+        3,
+        5,
+        6
+      ],
+      [
+        6,
+        3,
+        2
+      ],
+      [
+        5,
+        3,
+        2
+      ],
+      [
+        0,
+        9,
+        8
+      ],
+      [
+        0,
+        7,
+        9
+      ],
+      [
+        0,
+        2,
+        1
+      ]
+    ],
+    "eval_pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        9
+      ]
+    ],
+    "train_pairs": [
+      [
+        3,
+        4
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        9
+      ]
+    ],
+    "loss": {
+      "box_cover": "graded growth-1.2 cover of 0.2 <= |x|_inf <= 1.8 rad per training slice; inner cutoff 0.2 is a TRAINING device, certification still uses rho = 0.05 + BaB",
+      "gershgorin_margin": 0.75,
+      "selection": "min over checkpoints of the WORST training-slice max h_upper"
+    }
+  },
+  "model_selection": {
+    "best_step": 575,
+    "best_worst_slice_excess": -0.0154238687951062,
+    "per_train_slice_excess": [
+      -0.0154238687951062,
+      -0.023787977929556652,
+      -0.06950288759256357,
+      -0.09155859487891627,
+      -0.045667520960876284,
+      -0.0312629606687362
+    ],
+    "selection_note": "worst-case EXCESS over the physics field on the same cover, across the six TRAINING slices. Negative means better than physics on every training slice. The three evaluation slices are never trained on or selected by."
+  },
+  "lmi": {
+    "P_min": 0.080063,
+    "W_max": -0.094968,
+    "P_retained": 0.621,
+    "W_retained": 0.5475,
+    "physics_P_min": 0.128931,
+    "physics_W_max": -0.173466
+  },
+  "c10": {
+    "c_adversarial": 0.86328,
+    "adversarial_row": {
+      "c": 0.86328,
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "coverage_pct": 14.1,
+          "soundness_pct": 100.0,
+          "n_stable": 4448,
+          "n_certified": 628,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "coverage_pct": 21.4,
+          "soundness_pct": 100.0,
+          "n_stable": 4154,
+          "n_certified": 887,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "coverage_pct": 13.6,
+          "soundness_pct": 100.0,
+          "n_stable": 4081,
+          "n_certified": 554,
+          "n_certified_unstable": 0
+        }
+      ],
+      "mean_coverage_pct": 16.4,
+      "min_soundness_pct": 100.0,
+      "n_certified_unstable": 0
+    },
+    "rigorous_slices": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "proved_radius_rad": 1.8383,
+          "proved_radius_deg": 105.3,
+          "c_proved": 1.87694,
+          "bab": {
+            "certified": true,
+            "iterations": 19,
+            "boxes_touched": 1023
+          },
+          "coverage_pct": 34.6,
+          "soundness_pct": 100.0,
+          "n_stable": 4448,
+          "n_certified": 1540,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "proved_radius_rad": 1.7797,
+          "proved_radius_deg": 102.0,
+          "c_proved": 0.99835,
+          "bab": {
+            "certified": true,
+            "iterations": 19,
+            "boxes_touched": 845
+          },
+          "coverage_pct": 25.1,
+          "soundness_pct": 100.0,
+          "n_stable": 4154,
+          "n_certified": 1044,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "proved_radius_rad": 1.2523,
+          "proved_radius_deg": 71.8,
+          "c_proved": 0.83379,
+          "bab": {
+            "certified": true,
+            "iterations": 19,
+            "boxes_touched": 915
+          },
+          "coverage_pct": 13.1,
+          "soundness_pct": 100.0,
+          "n_stable": 4081,
+          "n_certified": 534,
+          "n_certified_unstable": 0
+        }
+      ],
+      "mean_coverage_pct": 24.3,
+      "min_soundness_pct": 100.0
+    },
+    "local_cube": {
+      "worst_h_in_cube": -0.0009536,
+      "hessian_max_eig": -0.239443,
+      "ok": true
+    }
+  },
+  "verification": {
+    "h_upper_soundness": {
+      "checks": 48000,
+      "violations": 0,
+      "min_slack": 0.24706489
+    },
+    "V_eff_slices": [
+      {
+        "pair": [
+          5,
+          6
+        ],
+        "V_eff_positive_proved": true,
+        "bab": {
+          "certified": true,
+          "iterations": 21,
+          "boxes_touched": 846
+        }
+      },
+      {
+        "pair": [
+          4,
+          7
+        ],
+        "V_eff_positive_proved": true,
+        "bab": {
+          "certified": true,
+          "iterations": 24,
+          "boxes_touched": 2490
+        }
+      },
+      {
+        "pair": [
+          1,
+          9
+        ],
+        "V_eff_positive_proved": true,
+        "bab": {
+          "certified": true,
+          "iterations": 25,
+          "boxes_touched": 9166
+        }
+      }
+    ],
+    "V_eff_cube": {
+      "worst_V_eff_in_cube": 0.000201061,
+      "hessian_min_eig": 0.146266,
+      "ok": true
+    },
+    "all_V_eff_proved": true
+  },
+  "comparison": {
+    "c8_corrected_baseline_pct": 14.6,
+    "physics_rigorous_pct": 23.2,
+    "c9_neural_rigorous_pct": 24.0,
+    "c10_rigorous_pct": 24.3,
+    "physics_adversarial_pct": 14.7,
+    "c9_neural_adversarial_pct": 16.5,
+    "c10_adversarial_pct": 16.4,
+    "per_slice_proved_deg": {
+      "physics": [
+        102.0,
+        96.4,
+        75.1
+      ],
+      "c9_neural": [
+        105.3,
+        100.8,
+        69.5
+      ],
+      "c10": [
+        105.3,
+        102.0,
+        71.8
+      ]
+    }
+  },
+  "train_history": [
+    {
+      "step": 0,
+      "c_amb": 0.8787,
+      "L_box": 0.29863,
+      "L_gersh": 0.0,
+      "worst_h": 0.10261,
+      "q_min": 5.793,
+      "scale": -0.002,
+      "best_worst_slice_h_upper": 0.0
+    },
+    {
+      "step": 25,
+      "c_amb": 0.9842,
+      "L_box": 0.28636,
+      "L_gersh": 0.0,
+      "worst_h": 0.08511,
+      "q_min": 5.0654,
+      "scale": -0.0319,
+      "best_worst_slice_h_upper": -0.0047
+    },
+    {
+      "step": 50,
+      "c_amb": 0.9054,
+      "L_box": 0.26039,
+      "L_gersh": 0.0,
+      "worst_h": 0.06736,
+      "q_min": 3.3483,
+      "scale": -0.0637,
+      "best_worst_slice_h_upper": -0.0047
+    },
+    {
+      "step": 75,
+      "c_amb": 1.0141,
+      "L_box": 0.25169,
+      "L_gersh": 0.0,
+      "worst_h": 0.07109,
+      "q_min": 3.5753,
+      "scale": -0.054,
+      "best_worst_slice_h_upper": -0.0137
+    },
+    {
+      "step": 100,
+      "c_amb": 0.933,
+      "L_box": 0.24873,
+      "L_gersh": 0.0,
+      "worst_h": 0.07708,
+      "q_min": 3.4586,
+      "scale": -0.0518,
+      "best_worst_slice_h_upper": -0.0137
+    },
+    {
+      "step": 125,
+      "c_amb": 0.8583,
+      "L_box": 0.24689,
+      "L_gersh": 0.0,
+      "worst_h": 0.0853,
+      "q_min": 3.4334,
+      "scale": -0.0493,
+      "best_worst_slice_h_upper": -0.0137
+    },
+    {
+      "step": 150,
+      "c_amb": 0.9613,
+      "L_box": 0.24535,
+      "L_gersh": 0.0,
+      "worst_h": 0.07463,
+      "q_min": 3.3732,
+      "scale": -0.0486,
+      "best_worst_slice_h_upper": -0.0148
+    },
+    {
+      "step": 175,
+      "c_amb": 0.8844,
+      "L_box": 0.2442,
+      "L_gersh": 0.0,
+      "worst_h": 0.05139,
+      "q_min": 3.1976,
+      "scale": -0.049,
+      "best_worst_slice_h_upper": -0.0148
+    },
+    {
+      "step": 200,
+      "c_amb": 0.9905,
+      "L_box": 0.24346,
+      "L_gersh": 0.0,
+      "worst_h": 0.08623,
+      "q_min": 3.266,
+      "scale": -0.048,
+      "best_worst_slice_h_upper": -0.015
+    },
+    {
+      "step": 225,
+      "c_amb": 0.9113,
+      "L_box": 0.24277,
+      "L_gersh": 0.0,
+      "worst_h": 0.07572,
+      "q_min": 3.258,
+      "scale": -0.0467,
+      "best_worst_slice_h_upper": -0.015
+    },
+    {
+      "step": 250,
+      "c_amb": 0.8384,
+      "L_box": 0.24224,
+      "L_gersh": 0.0,
+      "worst_h": 0.07693,
+      "q_min": 3.0363,
+      "scale": -0.0479,
+      "best_worst_slice_h_upper": -0.015
+    },
+    {
+      "step": 275,
+      "c_amb": 0.939,
+      "L_box": 0.24175,
+      "L_gersh": 0.0,
+      "worst_h": 0.07485,
+      "q_min": 3.1265,
+      "scale": -0.0469,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 300,
+      "c_amb": 0.8639,
+      "L_box": 0.24143,
+      "L_gersh": 0.0,
+      "worst_h": 0.07882,
+      "q_min": 3.1212,
+      "scale": -0.0459,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 325,
+      "c_amb": 0.9675,
+      "L_box": 0.24095,
+      "L_gersh": 0.0,
+      "worst_h": 0.06968,
+      "q_min": 2.9302,
+      "scale": -0.0477,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 350,
+      "c_amb": 0.8901,
+      "L_box": 0.24073,
+      "L_gersh": 0.0,
+      "worst_h": 0.08052,
+      "q_min": 3.0326,
+      "scale": -0.0461,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 375,
+      "c_amb": 0.997,
+      "L_box": 0.24035,
+      "L_gersh": 0.0,
+      "worst_h": 0.06891,
+      "q_min": 2.9155,
+      "scale": -0.0461,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 400,
+      "c_amb": 0.9172,
+      "L_box": 0.24014,
+      "L_gersh": 0.0,
+      "worst_h": 0.07774,
+      "q_min": 2.9033,
+      "scale": -0.0464,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 425,
+      "c_amb": 0.8438,
+      "L_box": 0.23998,
+      "L_gersh": 0.0,
+      "worst_h": 0.06358,
+      "q_min": 2.9181,
+      "scale": -0.0454,
+      "best_worst_slice_h_upper": -0.0152
+    },
+    {
+      "step": 450,
+      "c_amb": 0.9451,
+      "L_box": 0.23964,
+      "L_gersh": 0.0,
+      "worst_h": 0.06642,
+      "q_min": 2.7566,
+      "scale": -0.0469,
+      "best_worst_slice_h_upper": -0.0153
+    },
+    {
+      "step": 475,
+      "c_amb": 0.8695,
+      "L_box": 0.23962,
+      "L_gersh": 0.0,
+      "worst_h": 0.08248,
+      "q_min": 2.8738,
+      "scale": -0.0451,
+      "best_worst_slice_h_upper": -0.0153
+    },
+    {
+      "step": 500,
+      "c_amb": 0.9738,
+      "L_box": 0.23922,
+      "L_gersh": 0.0,
+      "worst_h": 0.04662,
+      "q_min": 2.6121,
+      "scale": -0.0474,
+      "best_worst_slice_h_upper": -0.0153
+    },
+    {
+      "step": 525,
+      "c_amb": 0.8959,
+      "L_box": 0.23919,
+      "L_gersh": 0.0,
+      "worst_h": 0.06236,
+      "q_min": 2.78,
+      "scale": -0.0455,
+      "best_worst_slice_h_upper": -0.0153
+    },
+    {
+      "step": 550,
+      "c_amb": 0.8242,
+      "L_box": 0.23882,
+      "L_gersh": 0.0,
+      "worst_h": 0.0836,
+      "q_min": 2.5684,
+      "scale": -0.0464,
+      "best_worst_slice_h_upper": -0.0153
+    },
+    {
+      "step": 575,
+      "c_amb": 0.9231,
+      "L_box": 0.23875,
+      "L_gersh": 0.0,
+      "worst_h": 0.07168,
+      "q_min": 2.6581,
+      "scale": -0.0462,
+      "best_worst_slice_h_upper": -0.0154
+    },
+    {
+      "step": 599,
+      "c_amb": 0.9231,
+      "L_box": 0.23858,
+      "L_gersh": 0.0,
+      "worst_h": 0.06882,
+      "q_min": 2.5843,
+      "scale": -0.046,
+      "best_worst_slice_h_upper": -0.0154
+    }
+  ],
+  "caveats": "central cube excluded from BaB and covered by the local Hessian argument plus dense sampling, as in c5/c9. Coverage on 2-D angle slices, not raw 18-D volume. The slice-BaB claim constrains states whose angles lie on the slice; it does not prove invariance of the 9-D sublevel set. Fault model is a perturbed initial condition. BaB soundness is modulo floating point.",
+  "seconds": 2737.5
+}

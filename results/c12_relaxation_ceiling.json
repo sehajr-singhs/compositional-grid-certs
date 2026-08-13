@@ -1,0 +1,166 @@
+{
+  "title": "c12: measuring the ceiling a zero-relaxation verifier would reach",
+  "question": "the c12 proposal assumes the interval relaxation of the NETWORK is what caps coverage, and that a piecewise-affine field plus exact per-cell bounds would unlock 90%+. This tests that assumption before building it.",
+  "method": "(1) largest slice radius where the EXACT h is negative, by dense grid, which upper-bounds what any verifier can certify; (2) h_upper - h_exact at matched box widths for the exactly-affine physics field, whose gap is entirely trig and product looseness and is therefore irreducible by any network change",
+  "key_control": "Psi = eps*Delta is exactly affine: interval image exact to 5.3e-15 (c9d), Jacobian eps*I so E = 0 and the Gershgorin split is tight. It IS the zero-network-relaxation case PWA aims at, and it proves 23.2%.",
+  "arms": {
+    "physics_exactly_affine": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_rad": 1.7808,
+          "ceiling_radius_deg": 102.0,
+          "c_ceiling": 1.79117,
+          "coverage_pct": 32.5,
+          "soundness_pct": 100.0,
+          "n_stable": 4448,
+          "n_certified": 1447,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_rad": 1.6838,
+          "ceiling_radius_deg": 96.5,
+          "c_ceiling": 0.93199,
+          "coverage_pct": 23.1,
+          "soundness_pct": 100.0,
+          "n_stable": 4154,
+          "n_certified": 959,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_rad": 1.3206,
+          "ceiling_radius_deg": 75.7,
+          "c_ceiling": 0.90636,
+          "coverage_pct": 14.3,
+          "soundness_pct": 100.0,
+          "n_stable": 4081,
+          "n_certified": 585,
+          "n_certified_unstable": 0
+        }
+      ],
+      "mean_ceiling_coverage_pct": 23.3,
+      "gap_by_box_width": {
+        "0.4": {
+          "n_usable": 600,
+          "mean_gap": 13.5189,
+          "median_gap": 13.5703
+        },
+        "0.2": {
+          "n_usable": 600,
+          "mean_gap": 6.2125,
+          "median_gap": 6.2516
+        },
+        "0.1": {
+          "n_usable": 600,
+          "mean_gap": 3.0846,
+          "median_gap": 3.1139
+        },
+        "0.05": {
+          "n_usable": 600,
+          "mean_gap": 1.5251,
+          "median_gap": 1.5396
+        },
+        "0.02": {
+          "n_usable": 600,
+          "mean_gap": 0.615,
+          "median_gap": 0.6189
+        }
+      }
+    },
+    "c11_best": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_rad": 1.8757,
+          "ceiling_radius_deg": 107.5,
+          "c_ceiling": 1.93232,
+          "coverage_pct": 35.9,
+          "soundness_pct": 100.0,
+          "n_stable": 4448,
+          "n_certified": 1596,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_rad": 1.8155,
+          "ceiling_radius_deg": 104.0,
+          "c_ceiling": 1.02214,
+          "coverage_pct": 25.8,
+          "soundness_pct": 100.0,
+          "n_stable": 4154,
+          "n_certified": 1071,
+          "n_certified_unstable": 0
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_rad": 1.3086,
+          "ceiling_radius_deg": 75.0,
+          "c_ceiling": 0.89356,
+          "coverage_pct": 14.2,
+          "soundness_pct": 100.0,
+          "n_stable": 4081,
+          "n_certified": 580,
+          "n_certified_unstable": 0
+        }
+      ],
+      "mean_ceiling_coverage_pct": 25.3,
+      "gap_by_box_width": {
+        "0.4": {
+          "n_usable": 600,
+          "mean_gap": 22.4927,
+          "median_gap": 22.5836
+        },
+        "0.2": {
+          "n_usable": 600,
+          "mean_gap": 10.178,
+          "median_gap": 10.1804
+        },
+        "0.1": {
+          "n_usable": 600,
+          "mean_gap": 5.0826,
+          "median_gap": 5.0856
+        },
+        "0.05": {
+          "n_usable": 600,
+          "mean_gap": 2.5982,
+          "median_gap": 2.59
+        },
+        "0.02": {
+          "n_usable": 600,
+          "mean_gap": 1.1624,
+          "median_gap": 1.1472
+        }
+      }
+    }
+  },
+  "proved_today": {
+    "physics": 23.2,
+    "c9": 24.0,
+    "c10": 24.3,
+    "c11": 24.8
+  },
+  "verifier_headroom_points": 0.5,
+  "verdict": "PWA CANNOT REACH 90%. The exactly-affine physics field -- which already has zero network over-approximation, the property PWA is meant to buy -- has a zero-relaxation ceiling of 23.3%. The best learned field's ceiling is 25.3% and it is already verified to 24.8%, so the ENTIRE remaining verifier headroom is 0.5 points. A perfect verifier with no relaxation whatsoever, on this certificate family, lands nowhere near 90%. The cap is the certificate (the sublevel set of this V), not the bounding.",
+  "caveats": "the ceiling is computed on a dense grid, not proved, so it can only MISS violations between grid points and therefore reads too HIGH -- the right direction of error for this argument. Ceilings are on the same 2-D angle slices as every other number in this project.",
+  "seconds": 30.2
+}

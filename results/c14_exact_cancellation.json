@@ -1,0 +1,250 @@
+{
+  "title": "c14: exact closed-form non-integrable cross term, zero parameters, no training",
+  "premise": "c9 derived that cancelling b is a pointwise algebraic assignment, Psi_i = -L_i/coff_i, with no integrability condition, but hedged with a trained bounded network instead of testing the exact assignment because Q<0 and V_eff>0 were not known to survive it. This tests the exact assignment directly.",
+  "setup": {
+    "eps_physics_baseline": 0.15861,
+    "state_dim": 18,
+    "certification_dim": 9,
+    "psi_parameters": 0,
+    "eval_pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        9
+      ]
+    ]
+  },
+  "sanity_max_abs_b": 1.7763568394002505e-15,
+  "diagnostic_sweep": {
+    "(5, 6)": [
+      {
+        "radius_rad": 0.1,
+        "radius_deg": 5.7,
+        "exact_h_max": -0.0007,
+        "q_min": 6.5031,
+        "v_eff_min": 0.00194
+      },
+      {
+        "radius_rad": 0.3,
+        "radius_deg": 17.2,
+        "exact_h_max": 0.0368,
+        "q_min": 6.1491,
+        "v_eff_min": 0.00203
+      },
+      {
+        "radius_rad": 0.6,
+        "radius_deg": 34.4,
+        "exact_h_max": 0.5575,
+        "q_min": 4.9535,
+        "v_eff_min": 0.00204
+      },
+      {
+        "radius_rad": 1.0,
+        "radius_deg": 57.3,
+        "exact_h_max": 2.8811,
+        "q_min": 3.9994,
+        "v_eff_min": 0.00186
+      },
+      {
+        "radius_rad": 1.3,
+        "radius_deg": 74.5,
+        "exact_h_max": 5.9168,
+        "q_min": 3.6567,
+        "v_eff_min": 0.00314
+      },
+      {
+        "radius_rad": 1.6,
+        "radius_deg": 91.7,
+        "exact_h_max": 9.5876,
+        "q_min": 3.6052,
+        "v_eff_min": 0.00265
+      },
+      {
+        "radius_rad": 2.0,
+        "radius_deg": 114.6,
+        "exact_h_max": 14.3526,
+        "q_min": 3.6053,
+        "v_eff_min": 0.00191
+      },
+      {
+        "radius_rad": 2.4,
+        "radius_deg": 137.5,
+        "exact_h_max": 18.1301,
+        "q_min": 3.6056,
+        "v_eff_min": 0.00275
+      }
+    ],
+    "(4, 7)": [
+      {
+        "radius_rad": 0.1,
+        "radius_deg": 5.7,
+        "exact_h_max": 0.0011,
+        "q_min": 6.3099,
+        "v_eff_min": 0.00128
+      },
+      {
+        "radius_rad": 0.3,
+        "radius_deg": 17.2,
+        "exact_h_max": 0.0514,
+        "q_min": 5.84,
+        "v_eff_min": 0.00135
+      },
+      {
+        "radius_rad": 0.6,
+        "radius_deg": 34.4,
+        "exact_h_max": 0.4563,
+        "q_min": 5.2106,
+        "v_eff_min": 0.00135
+      },
+      {
+        "radius_rad": 1.0,
+        "radius_deg": 57.3,
+        "exact_h_max": 2.0515,
+        "q_min": 4.6172,
+        "v_eff_min": 0.00122
+      },
+      {
+        "radius_rad": 1.3,
+        "radius_deg": 74.5,
+        "exact_h_max": 4.3862,
+        "q_min": 4.3773,
+        "v_eff_min": 0.00206
+      },
+      {
+        "radius_rad": 1.6,
+        "radius_deg": 91.7,
+        "exact_h_max": 7.4911,
+        "q_min": 4.3193,
+        "v_eff_min": 0.00176
+      },
+      {
+        "radius_rad": 2.0,
+        "radius_deg": 114.6,
+        "exact_h_max": 11.8626,
+        "q_min": 4.3192,
+        "v_eff_min": 0.00122
+      },
+      {
+        "radius_rad": 2.4,
+        "radius_deg": 137.5,
+        "exact_h_max": 14.9609,
+        "q_min": 4.3194,
+        "v_eff_min": 0.00176
+      }
+    ],
+    "(1, 9)": [
+      {
+        "radius_rad": 0.1,
+        "radius_deg": 5.7,
+        "exact_h_max": 0.0132,
+        "q_min": 6.4996,
+        "v_eff_min": 0.00176
+      },
+      {
+        "radius_rad": 0.3,
+        "radius_deg": 17.2,
+        "exact_h_max": 0.1431,
+        "q_min": 6.4036,
+        "v_eff_min": 0.00185
+      },
+      {
+        "radius_rad": 0.6,
+        "radius_deg": 34.4,
+        "exact_h_max": 0.6917,
+        "q_min": 6.2819,
+        "v_eff_min": 0.00185
+      },
+      {
+        "radius_rad": 1.0,
+        "radius_deg": 57.3,
+        "exact_h_max": 2.3548,
+        "q_min": 6.178,
+        "v_eff_min": 0.00172
+      },
+      {
+        "radius_rad": 1.3,
+        "radius_deg": 74.5,
+        "exact_h_max": 4.272,
+        "q_min": 6.1467,
+        "v_eff_min": 0.0029
+      },
+      {
+        "radius_rad": 1.6,
+        "radius_deg": 91.7,
+        "exact_h_max": 6.2199,
+        "q_min": 6.1325,
+        "v_eff_min": 0.0025
+      },
+      {
+        "radius_rad": 2.0,
+        "radius_deg": 114.6,
+        "exact_h_max": 8.0876,
+        "q_min": 6.1314,
+        "v_eff_min": 0.00174
+      },
+      {
+        "radius_rad": 2.4,
+        "radius_deg": 137.5,
+        "exact_h_max": 9.048,
+        "q_min": 6.1313,
+        "v_eff_min": 0.0025
+      }
+    ]
+  },
+  "zero_relaxation_ceiling": {
+    "slices": [
+      {
+        "pair": [
+          5,
+          6
+        ],
+        "ceiling_radius_rad": 0.1814,
+        "ceiling_radius_deg": 10.4,
+        "c_ceiling": 0.02423,
+        "coverage_pct": 0.4,
+        "soundness_pct": 100.0,
+        "n_stable": 4448,
+        "n_certified": 17,
+        "n_certified_unstable": 0
+      },
+      {
+        "pair": [
+          4,
+          7
+        ],
+        "ceiling_radius_rad": 0.0,
+        "ceiling_radius_deg": 0.0,
+        "c_ceiling": 0.0,
+        "coverage_pct": 0.0,
+        "soundness_pct": 0.0,
+        "n_stable": 4154,
+        "n_certified": 0,
+        "n_certified_unstable": 0
+      },
+      {
+        "pair": [
+          1,
+          9
+        ],
+        "ceiling_radius_rad": 0.0,
+        "ceiling_radius_deg": 0.0,
+        "c_ceiling": 0.0,
+        "coverage_pct": 0.0,
+        "soundness_pct": 0.0,
+        "n_stable": 4081,
+        "n_certified": 0,
+        "n_certified_unstable": 0
+      }
+    ],
+    "mean_coverage_pct": 0.1
+  },
+  "verdict": "NEGATIVE, as anticipated by c9's hedge: the exact pointwise cancellation zeroes b identically (confirmed by the sanity check) but the resulting Jacobian breaks Q<0 or V_eff>0 well before matching physics, collapsing the zero-relaxation ceiling. The trained network's job was exactly to stay inside this envelope -- not an approximation failure, a feasibility one.",
+  "seconds": 184.9
+}

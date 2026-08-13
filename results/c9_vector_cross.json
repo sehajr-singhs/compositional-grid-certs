@@ -1,0 +1,501 @@
+{
+  "title": "c9 learned non-integrable vector cross term, interval-BaB verified, 10-gen lossy grid",
+  "premise": "c8 showed a scalar residual Phi(delta) can only add a gradient to b while the field it must cancel is ~98% rotational (curl = 2 G_ij sin d_ij). c9 moves the network into the cross term, where cancelling b is the pointwise assignment Psi_i = -L_i/coff_i and no integrability condition applies.",
+  "setup": {
+    "eps": 0.15861,
+    "state_dim": 18,
+    "certification_dim": 9,
+    "psi": {
+      "n_local_nets": 9,
+      "port_inputs": 4,
+      "hidden": 24,
+      "params": 1297,
+      "neighbours": [
+        [
+          2,
+          9,
+          0
+        ],
+        [
+          1,
+          9,
+          0
+        ],
+        [
+          4,
+          5,
+          6
+        ],
+        [
+          3,
+          5,
+          6
+        ],
+        [
+          6,
+          3,
+          2
+        ],
+        [
+          5,
+          3,
+          2
+        ],
+        [
+          0,
+          9,
+          8
+        ],
+        [
+          0,
+          7,
+          9
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ],
+      "zero_at_equilibrium": "by construction (tanh(w.u+b) - tanh(b))",
+      "init": "scale=0 -> exactly the c7/c8 physics cross term"
+    },
+    "eval_pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        1,
+        9
+      ]
+    ],
+    "train_pairs": [
+      [
+        3,
+        4
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        4,
+        9
+      ]
+    ],
+    "bab": {
+      "rho_central_cube": 0.05,
+      "min_box_width": 0.003
+    }
+  },
+  "verification": "sound interval branch-and-bound on h through the Psi network; tanh is monotone so its interval image is exact and the Jacobian is closed form. -Q is split as D - E so the bound keeps per-component scaling and is EXACT for the physics field (E=0), reproducing c5's 1/4 sum b_i^2/q_i + c0. The certified sublevel value is a SOUND LOWER bound on min V_eff over the proved box's boundary.",
+  "physics_lmi": {
+    "P_min": 0.128931,
+    "W_max": -0.173466
+  },
+  "arms": {
+    "physics": {
+      "c_adversarial": 0.78457,
+      "local_cube": {
+        "worst_h_in_cube": -0.00055172,
+        "hessian_max_eig": -0.245304,
+        "ok": true
+      },
+      "adversarial_row": {
+        "c": 0.78457,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 12.8,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 568,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 19.0,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 789,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 12.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 498,
+            "n_certified_unstable": 0
+          }
+        ],
+        "mean_coverage_pct": 14.7,
+        "min_soundness_pct": 100.0,
+        "n_certified_unstable": 0
+      },
+      "rigorous_slices": {
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "proved_radius_rad": 1.7797,
+            "proved_radius_deg": 102.0,
+            "c_proved": 1.78948,
+            "bab": {
+              "certified": true,
+              "iterations": 25,
+              "boxes_touched": 1086
+            },
+            "coverage_pct": 32.5,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 1446,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "proved_radius_rad": 1.682,
+            "proved_radius_deg": 96.4,
+            "c_proved": 0.93072,
+            "bab": {
+              "certified": true,
+              "iterations": 25,
+              "boxes_touched": 1330
+            },
+            "coverage_pct": 23.0,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 957,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "proved_radius_rad": 1.3109,
+            "proved_radius_deg": 75.1,
+            "c_proved": 0.89608,
+            "bab": {
+              "certified": true,
+              "iterations": 21,
+              "boxes_touched": 1062
+            },
+            "coverage_pct": 14.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 580,
+            "n_certified_unstable": 0
+          }
+        ],
+        "mean_coverage_pct": 23.2,
+        "min_soundness_pct": 100.0
+      }
+    },
+    "neural": {
+      "c_adversarial": 0.8709,
+      "local_cube": {
+        "worst_h_in_cube": -0.00108693,
+        "hessian_max_eig": -0.262553,
+        "ok": true
+      },
+      "adversarial_row": {
+        "c": 0.8709,
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "coverage_pct": 14.2,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 633,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "coverage_pct": 21.6,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 896,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "coverage_pct": 13.7,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 558,
+            "n_certified_unstable": 0
+          }
+        ],
+        "mean_coverage_pct": 16.5,
+        "min_soundness_pct": 100.0,
+        "n_certified_unstable": 0
+      },
+      "rigorous_slices": {
+        "slices": [
+          {
+            "pair": [
+              5,
+              6
+            ],
+            "proved_radius_rad": 1.8383,
+            "proved_radius_deg": 105.3,
+            "c_proved": 1.87694,
+            "bab": {
+              "certified": true,
+              "iterations": 22,
+              "boxes_touched": 3311
+            },
+            "coverage_pct": 34.6,
+            "soundness_pct": 100.0,
+            "n_stable": 4448,
+            "n_certified": 1540,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              4,
+              7
+            ],
+            "proved_radius_rad": 1.7602,
+            "proved_radius_deg": 100.8,
+            "c_proved": 0.98514,
+            "bab": {
+              "certified": true,
+              "iterations": 20,
+              "boxes_touched": 1673
+            },
+            "coverage_pct": 24.9,
+            "soundness_pct": 100.0,
+            "n_stable": 4154,
+            "n_certified": 1033,
+            "n_certified_unstable": 0
+          },
+          {
+            "pair": [
+              1,
+              9
+            ],
+            "proved_radius_rad": 1.2133,
+            "proved_radius_deg": 69.5,
+            "c_proved": 0.7924,
+            "bab": {
+              "certified": true,
+              "iterations": 21,
+              "boxes_touched": 3579
+            },
+            "coverage_pct": 12.4,
+            "soundness_pct": 100.0,
+            "n_stable": 4081,
+            "n_certified": 507,
+            "n_certified_unstable": 0
+          }
+        ],
+        "mean_coverage_pct": 24.0,
+        "min_soundness_pct": 100.0
+      },
+      "lmi": {
+        "P_min": 0.100097,
+        "W_max": -0.113709,
+        "P_retained": 0.7764,
+        "W_retained": 0.6555
+      },
+      "model_selection": {
+        "best_step": 510,
+        "best_train_coverage": 0.202
+      }
+    }
+  },
+  "comparison": {
+    "c8_corrected_adversarial_baseline_pct": 14.6,
+    "physics_adversarial_pct": 14.7,
+    "physics_rigorous_slice_pct": 23.2,
+    "neural_adversarial_pct": 16.5,
+    "neural_rigorous_slice_pct": 24.0,
+    "note": "the 9-D adversarial row and the 2-D slice-BaB row are DIFFERENT CLAIMS. The slice row is PROVED but only constrains states whose angles lie on that slice; the 9-D row constrains all directions but is verified by adversarial search, not proof. The slice number is larger because its claim is weaker, not because it is a better certificate."
+  },
+  "full_9d_bab_wall": [
+    {
+      "radius_rad": 0.15,
+      "radius_deg": 8.6,
+      "proved": false,
+      "reason": "max_boxes",
+      "worst_h_upper": 0.39310898415798873,
+      "boxes_touched": 524287,
+      "remaining": 262144
+    },
+    {
+      "radius_rad": 0.3,
+      "radius_deg": 17.2,
+      "proved": false,
+      "reason": "max_boxes",
+      "worst_h_upper": 1.5823700737676831,
+      "boxes_touched": 524287,
+      "remaining": 262144
+    }
+  ],
+  "train_history": [
+    {
+      "step": 0,
+      "c_amb": 0.8787,
+      "worst_h": 0.103586,
+      "L_q": 0.0,
+      "scale": -0.002,
+      "best_cov": 0.1715
+    },
+    {
+      "step": 50,
+      "c_amb": 0.9842,
+      "worst_h": 0.089072,
+      "L_q": 0.0,
+      "scale": -0.0866,
+      "best_cov": 0.1941
+    },
+    {
+      "step": 100,
+      "c_amb": 1.0141,
+      "worst_h": 0.080705,
+      "L_q": 0.0,
+      "scale": -0.1046,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 150,
+      "c_amb": 0.8583,
+      "worst_h": 0.072098,
+      "L_q": 0.0,
+      "scale": -0.1056,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 200,
+      "c_amb": 0.9613,
+      "worst_h": 0.077846,
+      "L_q": 0.0,
+      "scale": -0.1074,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 250,
+      "c_amb": 0.9905,
+      "worst_h": 0.080672,
+      "L_q": 0.0,
+      "scale": -0.1015,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 300,
+      "c_amb": 0.8384,
+      "worst_h": 0.082346,
+      "L_q": 0.0,
+      "scale": -0.1066,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 350,
+      "c_amb": 0.939,
+      "worst_h": 0.084046,
+      "L_q": 0.0,
+      "scale": -0.1098,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 400,
+      "c_amb": 0.9675,
+      "worst_h": 0.060751,
+      "L_q": 0.0,
+      "scale": -0.1153,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 450,
+      "c_amb": 0.8189,
+      "worst_h": 0.082338,
+      "L_q": 0.0,
+      "scale": -0.1158,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 500,
+      "c_amb": 0.9172,
+      "worst_h": 0.071594,
+      "L_q": 0.0,
+      "scale": -0.1125,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 550,
+      "c_amb": 0.9451,
+      "worst_h": 0.075398,
+      "L_q": 0.0,
+      "scale": -0.0979,
+      "best_cov": 0.202
+    },
+    {
+      "step": 600,
+      "c_amb": 0.9738,
+      "worst_h": 0.06603,
+      "L_q": 0.0,
+      "scale": -0.1132,
+      "best_cov": 0.202
+    },
+    {
+      "step": 650,
+      "c_amb": 0.8959,
+      "worst_h": 0.074493,
+      "L_q": 0.0,
+      "scale": -0.1128,
+      "best_cov": 0.202
+    },
+    {
+      "step": 699,
+      "c_amb": 0.9231,
+      "worst_h": 0.086915,
+      "L_q": 0.0,
+      "scale": -0.1123,
+      "best_cov": 0.202
+    }
+  ],
+  "caveats": "the central cube |x_i|<=rho is excluded from BaB and covered by the local Hessian argument plus dense sampling, exactly as in c5; that is the one non-rigorous ingredient. Coverage is on 2-D angle slices, not raw 18-D volume. Fault model is a perturbed initial condition. BaB soundness is modulo floating point (no interval rounding on the arithmetic itself).",
+  "seconds": 1180.3
+}

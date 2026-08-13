@@ -1,0 +1,36 @@
+{
+  "title": "c9c: diagnosing the neural arm's BaB failure -- field or bound?",
+  "method": "degenerate boxes (xlo = xhi), where interval arithmetic is exact, so any gap between h_exact and h_upper is pure relaxation gap from the -Q >= D - ||E||_2 I split rather than box width",
+  "note": "cert9 upper-bounds ||E||_2 by the Frobenius norm of the entrywise interval magnitudes; both are reported so the cost of that extra step is visible",
+  "arms": {
+    "physics": {
+      "n_points": 3721,
+      "true_negQ_PD_points": 3721,
+      "bound_q_nonpositive_points": 0,
+      "true_PD_but_bound_kills_it": 0,
+      "lam_min_negQ_median": 5.793,
+      "D_min_median": 5.793,
+      "E_spectral_norm_median": 0.0,
+      "E_frobenius_used_by_bound_median": 0.0,
+      "h_exact_max": 0.0,
+      "h_exact_max_excluding_sentinel": 0.0,
+      "h_upper_max_finite": 0.0,
+      "frac_points_bound_is_useless": 0.0
+    },
+    "neural": {
+      "n_points": 3721,
+      "true_negQ_PD_points": 3721,
+      "bound_q_nonpositive_points": 3721,
+      "true_PD_but_bound_kills_it": 3721,
+      "lam_min_negQ_median": 3.3529,
+      "D_min_median": 3.5374,
+      "E_spectral_norm_median": 3.4297,
+      "E_frobenius_used_by_bound_median": 4.6043,
+      "h_exact_max": 0.0,
+      "h_exact_max_excluding_sentinel": 0.0,
+      "h_upper_max_finite": NaN,
+      "frac_points_bound_is_useless": 1.0
+    }
+  },
+  "verdict": "BOUND: the trained field keeps -Q positive definite where the relaxation D - ||E|| declares it indefinite, so the BaB failure is relaxation gap"
+}

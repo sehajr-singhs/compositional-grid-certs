@@ -1,0 +1,91 @@
+{
+  "c_adversarial": 0.7845703125,
+  "rigorous_slices": {
+    "slices": [
+      {
+        "pair": [
+          5,
+          6
+        ],
+        "proved_radius_rad": 1.7797,
+        "proved_radius_deg": 102.0,
+        "c_proved": 1.78948,
+        "bab": {
+          "certified": true,
+          "iterations": 25,
+          "boxes_touched": 1086
+        },
+        "coverage_pct": 32.5,
+        "soundness_pct": 100.0,
+        "n_stable": 4448,
+        "n_certified": 1446,
+        "n_certified_unstable": 0
+      },
+      {
+        "pair": [
+          4,
+          7
+        ],
+        "proved_radius_rad": 1.682,
+        "proved_radius_deg": 96.4,
+        "c_proved": 0.93072,
+        "bab": {
+          "certified": true,
+          "iterations": 25,
+          "boxes_touched": 1330
+        },
+        "coverage_pct": 23.0,
+        "soundness_pct": 100.0,
+        "n_stable": 4154,
+        "n_certified": 957,
+        "n_certified_unstable": 0
+      },
+      {
+        "pair": [
+          1,
+          9
+        ],
+        "proved_radius_rad": 1.3109,
+        "proved_radius_deg": 75.1,
+        "c_proved": 0.89608,
+        "bab": {
+          "certified": true,
+          "iterations": 21,
+          "boxes_touched": 1062
+        },
+        "coverage_pct": 14.2,
+        "soundness_pct": 100.0,
+        "n_stable": 4081,
+        "n_certified": 580,
+        "n_certified_unstable": 0
+      }
+    ],
+    "mean_coverage_pct": 23.2,
+    "min_soundness_pct": 100.0
+  },
+  "wall": [
+    {
+      "radius_rad": 0.15,
+      "radius_deg": 8.6,
+      "proved": false,
+      "reason": "max_boxes",
+      "worst_h_upper": 0.39310898415798873,
+      "boxes_touched": 524287,
+      "remaining": 262144
+    },
+    {
+      "radius_rad": 0.3,
+      "radius_deg": 17.2,
+      "proved": false,
+      "reason": "max_boxes",
+      "worst_h_upper": 1.5823700737676831,
+      "boxes_touched": 524287,
+      "remaining": 262144
+    }
+  ],
+  "local_cube": {
+    "worst_h_in_cube": -0.00055172,
+    "hessian_max_eig": -0.245304,
+    "ok": true
+  }
+}

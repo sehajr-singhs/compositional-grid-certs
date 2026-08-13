@@ -1,0 +1,316 @@
+{
+  "title": "c14b: scalar physics-only blend sweep on top of eps*Delta",
+  "lambdas": [
+    -0.5,
+    -0.3,
+    -0.15,
+    -0.05,
+    0.05,
+    0.15,
+    0.3,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "results": {
+    "-0.5": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 53.9,
+          "coverage_pct": 9.6
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 80.5,
+          "coverage_pct": 17.3
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 55.7,
+          "coverage_pct": 8.3
+        }
+      ],
+      "mean_ceiling_coverage_pct": 11.7
+    },
+    "-0.3": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 82.9,
+          "coverage_pct": 22.1
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 91.3,
+          "coverage_pct": 21.4
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 68.1,
+          "coverage_pct": 11.8
+        }
+      ],
+      "mean_ceiling_coverage_pct": 18.4
+    },
+    "-0.15": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 101.2,
+          "coverage_pct": 32.1
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 94.9,
+          "coverage_pct": 22.7
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 73.2,
+          "coverage_pct": 13.6
+        }
+      ],
+      "mean_ceiling_coverage_pct": 22.8
+    },
+    "-0.05": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 103.3,
+          "coverage_pct": 33.5
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 96.1,
+          "coverage_pct": 23.0
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 75.1,
+          "coverage_pct": 14.2
+        }
+      ],
+      "mean_ceiling_coverage_pct": 23.6
+    },
+    "0.05": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 100.8,
+          "coverage_pct": 31.9
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 96.7,
+          "coverage_pct": 23.2
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 76.0,
+          "coverage_pct": 14.4
+        }
+      ],
+      "mean_ceiling_coverage_pct": 23.2
+    },
+    "0.15": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 96.2,
+          "coverage_pct": 29.3
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 96.9,
+          "coverage_pct": 23.3
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 76.0,
+          "coverage_pct": 14.4
+        }
+      ],
+      "mean_ceiling_coverage_pct": 22.3
+    },
+    "0.3": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 88.5,
+          "coverage_pct": 25.0
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 96.5,
+          "coverage_pct": 23.1
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 74.8,
+          "coverage_pct": 14.2
+        }
+      ],
+      "mean_ceiling_coverage_pct": 20.8
+    },
+    "0.5": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 76.2,
+          "coverage_pct": 18.8
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 87.8,
+          "coverage_pct": 20.0
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 71.4,
+          "coverage_pct": 13.0
+        }
+      ],
+      "mean_ceiling_coverage_pct": 17.3
+    },
+    "0.75": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 54.5,
+          "coverage_pct": 9.7
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 60.5,
+          "coverage_pct": 10.6
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 65.2,
+          "coverage_pct": 11.0
+        }
+      ],
+      "mean_ceiling_coverage_pct": 10.4
+    },
+    "1.0": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "ceiling_radius_deg": 43.5,
+          "coverage_pct": 6.3
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "ceiling_radius_deg": 45.3,
+          "coverage_pct": 6.1
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "ceiling_radius_deg": 58.1,
+          "coverage_pct": 9.0
+        }
+      ],
+      "mean_ceiling_coverage_pct": 7.1
+    }
+  },
+  "best_lambda": "-0.05",
+  "best_ceiling_pct": 23.6,
+  "reference": {
+    "physics_ceiling_pct": 23.3,
+    "c11_learned_ceiling_pct": 25.3,
+    "c11_proved_pct": 24.8,
+    "c14_pure_exact_ceiling_pct": 0.1
+  },
+  "seconds": 2014.9
+}

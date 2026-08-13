@@ -1,0 +1,178 @@
+{
+  "title": "c16: global (non-local) vector cross term",
+  "eps": 0.15861,
+  "port_width_local": 4,
+  "port_width_global": 10,
+  "hidden": 48,
+  "physics_adversarial_pct": 23.2,
+  "c11_local_best_proved_pct": 24.8,
+  "c12_local_best_ceiling_pct": 25.3,
+  "global_adversarial_pct": 17.4,
+  "global_adversarial_c": 0.9166,
+  "lmi": {
+    "P_min": 0.11394,
+    "W_max": -0.137021,
+    "P_retained": 0.8837,
+    "W_retained": 0.7899
+  },
+  "train_history": [
+    {
+      "step": 0,
+      "c_amb": 0.8787,
+      "worst_h": 0.103586,
+      "L_q": 0.0,
+      "scale": -0.0015,
+      "best_cov": 0.1715
+    },
+    {
+      "step": 50,
+      "c_amb": 0.9842,
+      "worst_h": 0.090579,
+      "L_q": 0.0,
+      "scale": -0.0573,
+      "best_cov": 0.1941
+    },
+    {
+      "step": 100,
+      "c_amb": 1.0141,
+      "worst_h": 0.080364,
+      "L_q": 0.0,
+      "scale": -0.0607,
+      "best_cov": 0.2013
+    },
+    {
+      "step": 150,
+      "c_amb": 1.0449,
+      "worst_h": 0.071771,
+      "L_q": 0.0,
+      "scale": -0.0452,
+      "best_cov": 0.202
+    },
+    {
+      "step": 200,
+      "c_amb": 0.9613,
+      "worst_h": 0.079118,
+      "L_q": 0.0,
+      "scale": -0.0576,
+      "best_cov": 0.202
+    },
+    {
+      "step": 250,
+      "c_amb": 0.9905,
+      "worst_h": 0.081445,
+      "L_q": 0.0,
+      "scale": -0.0584,
+      "best_cov": 0.202
+    },
+    {
+      "step": 300,
+      "c_amb": 1.0207,
+      "worst_h": 0.075355,
+      "L_q": 0.0,
+      "scale": -0.059,
+      "best_cov": 0.202
+    },
+    {
+      "step": 350,
+      "c_amb": 0.939,
+      "worst_h": 0.084402,
+      "L_q": 0.0,
+      "scale": -0.0607,
+      "best_cov": 0.202
+    },
+    {
+      "step": 400,
+      "c_amb": 0.9675,
+      "worst_h": 0.060935,
+      "L_q": 0.0,
+      "scale": -0.0606,
+      "best_cov": 0.202
+    },
+    {
+      "step": 450,
+      "c_amb": 0.997,
+      "worst_h": 0.078814,
+      "L_q": 0.0,
+      "scale": -0.0611,
+      "best_cov": 0.202
+    },
+    {
+      "step": 500,
+      "c_amb": 0.9172,
+      "worst_h": 0.072335,
+      "L_q": 0.0,
+      "scale": -0.0618,
+      "best_cov": 0.202
+    },
+    {
+      "step": 550,
+      "c_amb": 0.9451,
+      "worst_h": 0.076469,
+      "L_q": 0.0,
+      "scale": -0.0616,
+      "best_cov": 0.202
+    },
+    {
+      "step": 600,
+      "c_amb": 0.9738,
+      "worst_h": 0.063409,
+      "L_q": 0.0,
+      "scale": -0.0621,
+      "best_cov": 0.202
+    },
+    {
+      "step": 650,
+      "c_amb": 1.0907,
+      "worst_h": 0.069054,
+      "L_q": 0.0,
+      "scale": -0.0631,
+      "best_cov": 0.202
+    },
+    {
+      "step": 700,
+      "c_amb": 0.9231,
+      "worst_h": 0.081947,
+      "L_q": 0.0,
+      "scale": -0.065,
+      "best_cov": 0.202
+    },
+    {
+      "step": 750,
+      "c_amb": 0.9512,
+      "worst_h": 0.069329,
+      "L_q": 0.0,
+      "scale": -0.0628,
+      "best_cov": 0.202
+    },
+    {
+      "step": 800,
+      "c_amb": 1.0654,
+      "worst_h": 0.078838,
+      "L_q": 0.0,
+      "scale": -0.0645,
+      "best_cov": 0.202
+    },
+    {
+      "step": 850,
+      "c_amb": 0.9017,
+      "worst_h": 0.071229,
+      "L_q": 0.0,
+      "scale": -0.0634,
+      "best_cov": 0.202
+    },
+    {
+      "step": 899,
+      "c_amb": 1.0099,
+      "worst_h": 0.063779,
+      "L_q": 0.0,
+      "scale": -0.0658,
+      "best_cov": 0.202
+    }
+  ],
+  "model_selection": {
+    "best_step": 120,
+    "best_train_coverage": 0.202
+  },
+  "verdict": "NEGATIVE: global visibility did not beat the local architecture.",
+  "seconds": 854.1
+}

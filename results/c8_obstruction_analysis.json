@@ -1,0 +1,78 @@
+{
+  "title": "c8 supplementary: why a localized angle-only neural residual cannot enlarge the certified ROA on the lossy grid",
+  "scripts": [
+    "scratchpad c8_why.py (obstruction measurements)",
+    "scratchpad c8_diag.py (isolation test: residual with NO coverage objective)",
+    "scratchpad c8_ceiling.py (structural ceiling from c0)"
+  ],
+
+  "finding_0_c7_baseline_was_measured_at_an_invalid_threshold": {
+    "what": "c7 reported 22.4% coverage at the ray/PEBS critical energy c=1.1933. Adversarial (multi-start projected-gradient) search finds h = +1.455 INSIDE that sublevel set, so V_dot is not negative there and the set was never a valid ROA certificate.",
+    "why_it_slipped_through": "c_ray is a minimum over random directions in 9-D. Even 20000 rays is a vanishingly sparse sample of the sphere, so the scan simply never visits the violating directions. It also drifts down with more rays (1.193 at 6k, 1.151 at 60k), which is the symptom.",
+    "corrected_physics_baseline": {
+      "c_adversarially_valid": 0.7831,
+      "mean_coverage_pct": 14.6,
+      "per_slice_coverage_pct": {"5_6": 12.7, "4_7": 19.0, "1_9": 12.2},
+      "soundness_pct": 100.0
+    },
+    "c7_reported_pct": 22.4,
+    "inflation_factor": 1.6
+  },
+
+  "finding_1_the_residual_does_not_help": {
+    "main_run": "1200 counterexample-guided steps; model selection (validated checkpoints only, training data only) restored STEP 0, i.e. the untrained residual. Final LMI margins were exactly 100% of physics, confirming Phi ~ 0.",
+    "isolation_test": {
+      "setup": "coverage objective removed entirely; 700 iterations of pure adversarial h-minimisation, the mechanism c8 is premised on",
+      "physics_validated_c": 0.7828,
+      "neural_validated_c": 0.6064,
+      "ratio": 0.77,
+      "physics_coverage_pct": 14.6,
+      "neural_coverage_pct": 9.4,
+      "verdict": "the residual made the certificate strictly worse even with its full capacity aimed at the V_dot condition"
+    },
+    "sampling_gap_that_produced_the_first_false_positive": "an earlier run trained h<0 on randomly sampled points and believed c=1.35; the dense 20k-ray scan then read c_ray=0.28 and adversarial search confirmed it. With 11k parameters the net drives h<0 exactly where it is sampled and leaves it positive elsewhere. Random-sample enforcement of V_dot<0 does not produce a certificate."
+  },
+
+  "finding_2_the_obstruction_is_non_integrability_not_capacity": {
+    "setup": "the residual enters V_dot only as b_i += Omega dPhi/dx_i, so it can only add a GRADIENT to b. The field it would have to cancel is F_req = L + eps*coff*Delta, where L_i = sum_j G_ij (cos d_ij - cos d*_ij) is the lossy residual.",
+    "curl_of_required_field": "exactly 2 G_ij sin(delta_ij), i.e. pure lossy transfer conductance",
+    "measured_curl_over_magnitude_median": 0.98,
+    "interpretation": "~98% of the needed correction is rotational. No potential exists for it, so NO Phi -- neural, polynomial or otherwise -- can supply it.",
+    "at_the_binding_counterexample": {
+      "c": 0.877,
+      "h": 0.1473,
+      "norm_L_lossy_NOT_a_gradient": 4.897,
+      "norm_eps_coff_Delta_damping_IS_a_gradient": 2.593,
+      "interpretation": "the harmful term is the uncancellable one; the cancellable one is larger only in the sense that it is reachable, and it is the angle damping the certificate depends on"
+    },
+    "damping_cancellation_sweep": {
+      "description": "Phi = -lambda * (eps/2Omega) sum_i coff_i Delta_i^2 cancels a fraction lambda of the ONLY part of b the residual can reach",
+      "lambda_0.00": 0.7820,
+      "lambda_0.25": 0.7328,
+      "lambda_0.50": 0.0684,
+      "lambda_0.75": 0.0,
+      "lambda_1.00": 0.0,
+      "interpretation": "monotone collapse. The single handle the residual has is the term whose removal destroys the certificate -- exactly the c5 finding that the pure energy function is invalid for lossy systems because the lossy L beats the absent angle damping."
+    },
+    "structural_ceiling_is_NOT_the_binding_constraint": {
+      "argument": "h = 1/4 sum b^2/q + c0 and the quadratic term is non-negative, so h<0 requires c0<0, and c0 contains no Phi. Hence every certified set of this family lies inside {c0<0}.",
+      "ceiling_coverage_pct": 97.7,
+      "per_slice_ceiling_pct": {"5_6": 94.7, "4_7": 98.8, "1_9": 99.7},
+      "physics_achieves_pct_of_ceiling": 15,
+      "interpretation": "there is ample headroom, so the failure is specifically the non-integrability of L, not a c0 barrier"
+    }
+  },
+
+  "finding_3_the_hard_constraint_was_never_the_limitation": {
+    "gamma": 1.0,
+    "note": "the c6/c3 coupling LMI projection never bound during any run; at one intermediate checkpoint the neural Hessian even improved both margins (P_min 109%, W_max 110% of physics). Port-locality of the Hessian held throughout. The decentralised composition condition is not what stops the residual."
+  },
+
+  "implication_for_the_next_rung": {
+    "diagnosis": "the missing degree of freedom is rotational, and a scalar potential Phi(delta) is by definition curl-free, so this residual family is structurally incapable of supplying it",
+    "proposed_c9": "replace the CROSS TERM rather than adding a potential: use a learned vector field Psi(delta)^T M omega in place of eps*Delta^T M omega. Psi is not constrained to be a gradient, so it can supply the rotational component that L requires, and V_dot stays quadratic in omega so the closed-form omega elimination and the 9-D reduction both survive.",
+    "also_needed": "rigorous CROWN/interval-BaB verification of h<0 through the network (c5's machinery on the analytic h), since this experiment showed sampling-based enforcement produces certificates that fail under adversarial search"
+  },
+
+  "caveats": "adversarial search is strong evidence, not proof; a point where PGD finds no violation may still contain one. Coverage is on 2-D angle slices, not raw 18-D volume. Fault model is a perturbed initial condition, not a line-fault admittance model. The corrected physics baseline 14.6% is itself an adversarially-validated number, not a BaB-proved one."
+}

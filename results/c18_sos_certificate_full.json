@@ -1,0 +1,51 @@
+{
+  "title": "c18 full: SOS vs interval BaB on all 3 eval slices",
+  "eps": 0.15861,
+  "slices": [
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "degree": 5,
+      "bab_radius_rad": 1.634,
+      "bab_radius_deg": 93.6,
+      "bab_coverage_pct": 27.8,
+      "sos_radius_rad": 1.6373,
+      "sos_radius_deg": 93.8,
+      "sos_coverage_pct": 28.0,
+      "winner": "TIE"
+    },
+    {
+      "pair": [
+        4,
+        7
+      ],
+      "degree": 5,
+      "bab_radius_rad": 1.552,
+      "bab_radius_deg": 88.9,
+      "bab_coverage_pct": 20.4,
+      "sos_radius_rad": 1.5449,
+      "sos_radius_deg": 88.5,
+      "sos_coverage_pct": 20.2,
+      "winner": "TIE"
+    },
+    {
+      "pair": [
+        1,
+        9
+      ],
+      "degree": 5,
+      "bab_radius_rad": 1.4945,
+      "bab_radius_deg": 85.6,
+      "bab_coverage_pct": 17.7,
+      "sos_radius_rad": 1.4945,
+      "sos_radius_deg": 85.6,
+      "sos_coverage_pct": 17.7,
+      "winner": "TIE"
+    }
+  ],
+  "mean_bab_coverage_pct": 22.0,
+  "mean_sos_coverage_pct": 22.0,
+  "seconds": 729.5
+}

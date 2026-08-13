@@ -1,0 +1,19 @@
+{
+  "title": "c4 transient-energy region of attraction on the true lossy 10-D dynamics",
+  "equilibrium_check": {
+    "V_at_eq": -1e-08,
+    "Vdot_at_eq": -0.0
+  },
+  "critical_energy": 0.180082,
+  "region": {
+    "boundary_min_reach_rad": 0.3812,
+    "boundary_median_reach_rad": 0.4734,
+    "max_single_angle_swing_rad": 0.6497,
+    "max_single_angle_swing_deg": 37.23,
+    "median_reach_deg": 27.12,
+    "worst_vdot_interior_moving": -0.5161,
+    "interior_holds": true,
+    "n_interior_checked": 28
+  },
+  "quadratic_ball_for_comparison_rad": 0.021382
+}

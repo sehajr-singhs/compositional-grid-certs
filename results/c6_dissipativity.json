@@ -1,0 +1,116 @@
+{
+  "title": "c6 small-gain vs decentralized dissipativity vs centralized, on the lossy plant",
+  "question": "does per-node dissipativity composition certify where small-gain failed?",
+  "rows": [
+    {
+      "slice_dim": 2,
+      "n_active": 1,
+      "smallgain_abscissa": -1.886268,
+      "smallgain_ok": true,
+      "centralized_Wmax": -3.274892,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -4.37632,
+      "dissip_ok": true,
+      "dissip_eps": 0.80153
+    },
+    {
+      "slice_dim": 4,
+      "n_active": 2,
+      "smallgain_abscissa": -1.091654,
+      "smallgain_ok": true,
+      "centralized_Wmax": -3.112892,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -4.43863,
+      "dissip_ok": true,
+      "dissip_eps": 0.8336
+    },
+    {
+      "slice_dim": 6,
+      "n_active": 3,
+      "smallgain_abscissa": 2.768013,
+      "smallgain_ok": false,
+      "centralized_Wmax": -2.742345,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -4.37592,
+      "dissip_ok": true,
+      "dissip_eps": 0.8336
+    },
+    {
+      "slice_dim": 8,
+      "n_active": 4,
+      "smallgain_abscissa": 3.84402,
+      "smallgain_ok": false,
+      "centralized_Wmax": -2.567464,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -3.87616,
+      "dissip_ok": true,
+      "dissip_eps": 0.8336
+    },
+    {
+      "slice_dim": 10,
+      "n_active": 5,
+      "smallgain_abscissa": 6.675863,
+      "smallgain_ok": false,
+      "centralized_Wmax": -1.733307,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -2.18429,
+      "dissip_ok": true,
+      "dissip_eps": 0.71767
+    },
+    {
+      "slice_dim": 12,
+      "n_active": 6,
+      "smallgain_abscissa": 9.324065,
+      "smallgain_ok": false,
+      "centralized_Wmax": -0.99825,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -1.15881,
+      "dissip_ok": true,
+      "dissip_eps": 0.61547
+    },
+    {
+      "slice_dim": 14,
+      "n_active": 7,
+      "smallgain_abscissa": 10.042498,
+      "smallgain_ok": false,
+      "centralized_Wmax": -0.812812,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -1.01286,
+      "dissip_ok": true,
+      "dissip_eps": 0.61547
+    },
+    {
+      "slice_dim": 16,
+      "n_active": 8,
+      "smallgain_abscissa": 11.30434,
+      "smallgain_ok": false,
+      "centralized_Wmax": -0.468762,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -0.69981,
+      "dissip_ok": true,
+      "dissip_eps": 0.61547
+    },
+    {
+      "slice_dim": 18,
+      "n_active": 9,
+      "smallgain_abscissa": 13.551685,
+      "smallgain_ok": false,
+      "centralized_Wmax": -0.210872,
+      "centralized_ok": true,
+      "dissip_decentralized_Wmax": -0.40912,
+      "dissip_ok": true,
+      "dissip_eps": 0.56981
+    },
+    {
+      "slice_dim": 20,
+      "n_active": 10,
+      "smallgain_abscissa": 15.476318,
+      "smallgain_ok": false,
+      "centralized_Wmax": null,
+      "centralized_ok": false,
+      "dissip_decentralized_Wmax": 0.52442,
+      "dissip_ok": false,
+      "dissip_eps": 0.26369
+    }
+  ]
+}

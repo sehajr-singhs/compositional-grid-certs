@@ -1,0 +1,59 @@
+{
+  "title": "c19 full: convex quadratic-form shape search on all 3 eval slices",
+  "r_star_by_pair": {
+    "(5, 6)": 1.6139999999999999,
+    "(4, 7)": 1.5249,
+    "(1, 9)": 1.4745
+  },
+  "slices": [
+    {
+      "pair": [
+        5,
+        6
+      ],
+      "r_star_rad": 1.614,
+      "r_star_deg": 92.5,
+      "naive_disk_pct": 41.6,
+      "classical_tef_pct": 27.1,
+      "sos_fit_pct": 41.6,
+      "n_certified_unstable": 0,
+      "contained": false,
+      "max_r_leak": 1.62
+    },
+    {
+      "pair": [
+        4,
+        7
+      ],
+      "r_star_rad": 1.5249,
+      "r_star_deg": 87.4,
+      "naive_disk_pct": 40.5,
+      "classical_tef_pct": 19.8,
+      "sos_fit_pct": 40.5,
+      "n_certified_unstable": 0,
+      "contained": true,
+      "max_r_leak": 1.52
+    },
+    {
+      "pair": [
+        1,
+        9
+      ],
+      "r_star_rad": 1.4745,
+      "r_star_deg": 84.5,
+      "naive_disk_pct": 37.3,
+      "classical_tef_pct": 17.4,
+      "sos_fit_pct": 37.3,
+      "n_certified_unstable": 0,
+      "contained": true,
+      "max_r_leak": 1.46
+    }
+  ],
+  "mean_naive_disk_pct": 39.8,
+  "mean_classical_tef_pct": 21.4,
+  "mean_sos_fit_pct": 39.8,
+  "relative_gain_pct": 86.0,
+  "all_sound": true,
+  "all_contained": false,
+  "seconds": 142.0
+}

@@ -1,0 +1,108 @@
+{
+  "title": "c9b: interval-BaB proof of V > 0 for the c9 vector-cross certificate",
+  "why": "c9 proved the V_dot condition (h < 0) but not the V > 0 condition. With a fixed Psi = eps*Delta the latter is inherited from the c3/c5 choice of eps; with a learned Psi it is a real condition, since V_eff = V_pot - 1/2 Psi^T M Psi can go negative if the field grows. Unverified in both arms until now.",
+  "condition": "V_eff(delta) = V_pot - 1/2 Psi^T M Psi > 0 off the equilibrium",
+  "rho_central_cube": 0.05,
+  "arms": {
+    "physics": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "proved_radius_rad": 1.7797,
+          "V_eff_positive_proved": true,
+          "bab": {
+            "certified": true,
+            "iterations": 21,
+            "boxes_touched": 572
+          }
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "proved_radius_rad": 1.682,
+          "V_eff_positive_proved": true,
+          "bab": {
+            "certified": true,
+            "iterations": 23,
+            "boxes_touched": 1806
+          }
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "proved_radius_rad": 1.3109,
+          "V_eff_positive_proved": true,
+          "bab": {
+            "certified": true,
+            "iterations": 25,
+            "boxes_touched": 7642
+          }
+        }
+      ],
+      "local_cube": {
+        "worst_V_eff_in_cube": 0.00023878,
+        "hessian_min_eig": 0.183994,
+        "ok": true
+      },
+      "all_slices_proved": true
+    },
+    "neural": {
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "proved_radius_rad": 1.8383,
+          "V_eff_positive_proved": true,
+          "bab": {
+            "certified": true,
+            "iterations": 22,
+            "boxes_touched": 1223
+          }
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "proved_radius_rad": 1.7602,
+          "V_eff_positive_proved": true,
+          "bab": {
+            "certified": true,
+            "iterations": 24,
+            "boxes_touched": 3539
+          }
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "proved_radius_rad": 1.2133,
+          "V_eff_positive_proved": true,
+          "bab": {
+            "certified": true,
+            "iterations": 25,
+            "boxes_touched": 11285
+          }
+        }
+      ],
+      "local_cube": {
+        "worst_V_eff_in_cube": 0.00018736,
+        "hessian_min_eig": 0.174158,
+        "ok": true
+      },
+      "all_slices_proved": true
+    }
+  },
+  "caveats": "central cube handled by dense sampling + exact Hessian, as h is in c9. Positive definiteness is proved over the SLICE box, matching the scope of c9's slice-BaB h result: both are statements about states whose angles lie on that slice, not about the full 9-D sublevel set.",
+  "seconds": 11.8
+}

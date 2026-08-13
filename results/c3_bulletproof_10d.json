@@ -1,0 +1,91 @@
+{
+  "slice": "10-D, generators [0, 3, 4, 6, 8]",
+  "proof": {
+    "method": "closed-form physics-structured Lyapunov, eigenvalue-verified",
+    "Ls_pd": true,
+    "eps": 0.37994,
+    "P_min_eig": 0.382643,
+    "W_max_eig": -1.733307,
+    "rigorous": true
+  },
+  "nonlinear_crosscheck": {
+    "c_nl": 14.2017,
+    "qmin": 1.73331,
+    "P_norm": 2.854,
+    "rigorous_radius": 0.021382,
+    "worst_true_vdot_inside_R": -0.00081156,
+    "holds_on_true_dynamics": true,
+    "worst_true_vdot_at_boundary_R": -0.000845,
+    "boundary_vdot_negative": true,
+    "empirical_safe_radius": 0.29935,
+    "empirical_scan_hit_violation": false,
+    "empirical_over_rigorous": 14.0
+  },
+  "operating_point_robustness": {
+    "rigorous_jacobian_margin": {
+      "W_max_eig": -1.733307,
+      "P_norm": 2.854,
+      "guaranteed_jacobian_margin": 0.303666,
+      "A_norm": 59.1758
+    },
+    "angle_spreads_tested": [
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3
+    ],
+    "band": [
+      {
+        "angle_spread_scale": 0.7,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.941989
+      },
+      {
+        "angle_spread_scale": 0.8,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.876152
+      },
+      {
+        "angle_spread_scale": 0.9,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.806573
+      },
+      {
+        "angle_spread_scale": 1.0,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.733307
+      },
+      {
+        "angle_spread_scale": 1.1,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.656383
+      },
+      {
+        "angle_spread_scale": 1.2,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.577095
+      },
+      {
+        "angle_spread_scale": 1.3,
+        "Ls_pd": true,
+        "certified": true,
+        "W_max_eig": -1.495548
+      }
+    ],
+    "certified_spread_range": [
+      0.7,
+      1.3
+    ],
+    "all_certified": true
+  },
+  "seconds": 34.4
+}

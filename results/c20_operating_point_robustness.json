@@ -1,0 +1,102 @@
+{
+  "title": "c20: operating-point robustness, c11's trained field, no retraining",
+  "spreads": [
+    0.85,
+    1.0,
+    1.15
+  ],
+  "nominal_mean_deg": 94.1,
+  "rows": [
+    {
+      "spread": 0.85,
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "proved_radius_rad": 1.8578,
+          "proved_radius_deg": 106.4
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "proved_radius_rad": 1.8383,
+          "proved_radius_deg": 105.3
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "proved_radius_rad": 0.0,
+          "proved_radius_deg": 0.0
+        }
+      ],
+      "mean_proved_radius_deg": 70.6
+    },
+    {
+      "spread": 1.0,
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "proved_radius_rad": 1.8578,
+          "proved_radius_deg": 106.4
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "proved_radius_rad": 1.7992,
+          "proved_radius_deg": 103.1
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "proved_radius_rad": 1.2719,
+          "proved_radius_deg": 72.9
+        }
+      ],
+      "mean_proved_radius_deg": 94.1
+    },
+    {
+      "spread": 1.15,
+      "slices": [
+        {
+          "pair": [
+            5,
+            6
+          ],
+          "proved_radius_rad": 1.8383,
+          "proved_radius_deg": 105.3
+        },
+        {
+          "pair": [
+            4,
+            7
+          ],
+          "proved_radius_rad": 1.7602,
+          "proved_radius_deg": 100.8
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "proved_radius_rad": 0.0,
+          "proved_radius_deg": 0.0
+        }
+      ],
+      "mean_proved_radius_deg": 68.7
+    }
+  ],
+  "seconds": 2719.0
+}
