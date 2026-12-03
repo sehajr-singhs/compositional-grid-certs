@@ -1,6 +1,6 @@
 # compositional-grid-certs
 
-**[Results website](https://sehajr-singhs.github.io/compositional-grid-certs/)**
+**[Project page](https://sehajr-singhs.github.io/compositional-grid-certs/)**
 
 Compositional stability certificates for the lossy IEEE New England 39-bus swing model
 (Kron-reduced to its 10 generator buses), the sibling to `cnl-work`. Where `cnl-work`
@@ -9,21 +9,20 @@ dimension), this splits the grid into N per-generator 2-D subsystems, certifies 
 locally, and composes them with a single linear-algebra coupling test (cost polynomial
 in dimension).
 
-**Read `RESEARCH.md` first.** It has the full result, the literature positioning, and the
-honesty status, including several negative results reported in full rather than hidden.
-Current honest headline: a learned non-integrable vector cross-term reaches **24.8%
-BaB-proved coverage** of the true region of attraction on the 39-bus system (physics-only
-baseline ~23.2%), cross-validated by an independent SOS/Positivstellensatz semidefinite
-program, and the same mechanism transfers to a second, independently-built topology (the
-IEEE/WSCC 9-bus 3-machine system: 23.4% baseline -> 32.3% learned, +38% relative). Six
-independent architecture searches (interval BaB, SOS, adversarial search) all cap the
-provable radius near 93-106 degrees on this certificate family regardless of verifier; a
-convex shape-fit shows real, separate +56%-relative gains are available in how well the
-certified region's *shape* uses a given proven radius, which is a genuinely different axis
-from extending the radius itself. `paper/` has two full manuscript writeups (IEEE
-Transactions style and Nature Machine Intelligence style) covering this in detail,
-including a from-scratch dimensional-climb exploration of an independent CROWN-based
-certified-training verifier (see `cnl-work`) as a cross-paradigm comparison.
+> **Correction (December 2026).** A soundness audit of the interval branch-and-bound behind the large-signal
+> numbers found three problems in how the certificate was assembled (the sublevel threshold, the model the
+> Monte-Carlo ground truth simulated, and floating-point / NaN handling). The earlier 24.8% coverage figure, and
+> the coverage numbers in `paper/manuscript*.pdf` and `RESEARCH.md`, are **retracted**. After correction, on three
+> two-machine angle slices of the 39-bus system the certified sublevel sets cover **22.8%** (physics cross term)
+> and **23.0%** (learned cross term) of the stable initial conditions, with zero certified-unstable points, so the
+> learned term's advantage on the 39-bus system is negligible. On the WSCC 9-bus system the corrected figures are
+> **23.8%** and **29.8%**.
+> Audited paper: https://sehajr-singhs.github.io/papers/compositional-transient-certificates-audit.pdf
+
+What still stands: a decentralized dissipativity composition certifies the linearized lossy interconnection on
+nested grounded subsystems up to 18 states, where worst-case small-gain composition fails beyond 4; and a learned
+*scalar* correction can't cancel the lossy coupling (the residual it would need to cancel is rotational), which is
+why the learned term is a vector cross term. `RESEARCH.md` is the original research log and predates the audit.
 
 ## Layout
 
@@ -44,7 +43,7 @@ RESEARCH.md            the log, literature, honesty status (Sec 6b = 10-D reache
                         Sec 10 = SOS cross-check + shape/radius decomposition, Sec 11 = second topology)
 ```
 
-**10-D status: operator-scale region PROVEN (c5).** Using the exact transient-energy Lyapunov
+**10-D status (pre-audit log, superseded by the correction at the top).** Using the exact transient-energy Lyapunov
 plus the c3 cross term, with omega eliminated in closed form (10-D -> 5-D condition h(delta)<0),
 sound interval branch-and-bound PROVES V_dot < 0 for all frequencies over |phi_i| <= 74.5 deg per
 machine on the true lossy dynamics (339k boxes, 201s). The certified invariant region of attraction

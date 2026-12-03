@@ -1,351 +1,89 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="description" content="A compositional Lyapunov certificate for the region of attraction of a lossy power grid: closed-form omega elimination, a learned non-integrable vector cross term, independent SOS cross-validation, and a radius/shape decomposition of certified coverage.">
-  <meta name="keywords" content="Lyapunov, region of attraction, power grid, transient stability, branch and bound, sum of squares, Positivstellensatz, compositional verification, IEEE 39-bus">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Compositional Lyapunov Certification of Regions of Attraction for Lossy Power Grids</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compositional Transient-Stability Certificates</title>
+<meta name="description" content="Compositional Lyapunov certificates for the lossy IEEE 39-bus system, with an audit of the verifier.">
+<style>
+@font-face { font-family: Heros; src: url(assets/texgyreheros-regular.otf); }
+@font-face { font-family: Heros; font-weight: bold; src: url(assets/texgyreheros-bold.otf); }
+@font-face { font-family: Heros; font-style: italic; src: url(assets/texgyreheros-italic.otf); }
+:root { --ink:#111; --mute:#555; --line:#ddd; --soft:#f4f4f4; --bg:#fff; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: Heros, Helvetica, Arial, sans-serif; line-height:1.6; font-size:16.5px; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left)); }
+header { text-align:center; padding: 56px 0 18px; }
+h1 { font-size: clamp(28px, 5vw, 42px); line-height:1.12; letter-spacing:-0.6px; margin:0 0 6px; }
+.sub { font-size: clamp(17px, 2.6vw, 22px); color:#333; margin:0 0 18px; }
+.authors { font-size: 17px; margin: 0; }
+.authors a { color: var(--ink); }
+.aff { color: var(--mute); font-size: 14.5px; margin: 4px 0 2px; }
+.venue { font-weight: bold; margin: 8px 0 18px; }
+.btns { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.btns a { background: var(--ink); color:#fff; text-decoration:none; padding: 8px 16px; border-radius: 999px; font-size: 14.5px; }
+.btns a.ghost { background: none; color: var(--ink); border: 1.5px solid var(--ink); }
+figure { margin: 26px 0; }
+figure img { width:100%; display:block; border-radius: 6px; border: 1px solid var(--line); }
+figcaption { font-size: 14px; color: var(--mute); margin-top: 8px; }
+section { padding: 26px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 24px; margin: 0 0 12px; letter-spacing: -0.3px; }
+.stats { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; margin: 18px 0; }
+.stat { background: var(--soft); border-radius: 8px; padding: 14px; text-align:center; }
+.stat b { display:block; font-size: 26px; line-height:1.1; }
+.stat span { display:block; font-size: 13px; color: var(--mute); margin-top: 4px; }
+.two { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th { text-align:left; padding:6px 4px; border-bottom:1.5px solid #111; }
+td { padding:6px 4px; border-bottom:1px solid #ddd; vertical-align: top; }
+pre { background: var(--soft); padding: 14px; overflow-x:auto; font-size: 13px; border-radius: 6px; }
+code { font-size: 14px; }
+footer { color: var(--mute); font-size: 13px; padding: 26px 0 40px; border-top:1px solid var(--line); }
+footer a { color: var(--mute); }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, minmax(0,1fr)); } .two { grid-template-columns: 1fr; } }
+</style></head><body>
+<div class="wrap">
+<header>
+  <h1>Compositional Transient-Stability Certificates</h1>
+  <p class="sub">Composition, learned cross terms, and a soundness audit on the lossy IEEE 39-bus system</p>
+  <p class="authors"><a href="https://sehajr-singhs.github.io/">Sehaj Randhir Singh</a></p>
+  <p class="aff">Queens High School for the Sciences at York College</p>
+  <p class="venue">Preprint, 2026</p>
+  <div class="btns"><a href="https://sehajr-singhs.github.io/papers/compositional-transient-certificates-audit.pdf">Paper</a><a class="ghost" href="https://github.com/sehajr-singhs/compositional-grid-certs">Code</a></div>
+</header>
 
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern/cmu-serif.css">
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['\\(', '\\)']],
-        displayMath: [['\\[', '\\]']]
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<figure><img src="assets/f_audit_coverage.png" alt="Certified share of stable initial states after the soundness audit."><figcaption>After the audit, on three two-machine angle slices of the 39-bus system the learned cross term certifies 23.0% of stable initial states against 22.8% for the physics term, a negligible gain. On the WSCC 9-bus system, where the slice is the full relative-angle state, it is 29.8% against 23.8%. Zero certified-unstable points in every case.</figcaption></figure>
 
-  <style>
-    :root {
-      --ink: #1a1a1a;
-      --muted: #555;
-      --faint: #8c8e90;
-      --panel: #f8f8f8;
-      --border: #c4c6c8;
-      --link: #226999;
-      --accent: #1a1a1a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: #fff; }
-    body {
-      font-family: 'CMU Serif', Georgia, serif;
-      font-weight: 500;
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: var(--link); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
-
-    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-    .has-text-centered { text-align: center; }
-    .has-text-justified { text-align: justify; }
-
-    /* ---------- Hero ---------- */
-    .hero { padding: 4.2rem 0 1.6rem; }
-    .publication-title {
-      font-family: 'CMU Serif', Georgia, serif;
-      font-weight: 700 !important;
-      line-height: 1.14;
-      letter-spacing: 0;
-      font-size: 2.15rem;
-      text-wrap: balance;
-    }
-    .publication-title strong { font-weight: 900 !important; }
-    .publication-sub {
-      margin-top: 1.1rem;
-      font-family: 'Inter', -apple-system, sans-serif;
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.5;
-      max-width: 60rem;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .tagline {
-      margin-top: 0.9rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.92rem;
-      color: var(--ink);
-      letter-spacing: 0.01em;
-    }
-    .authors {
-      margin-top: 1.2rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      color: var(--ink);
-    }
-    .affiliation {
-      margin-top: 0.15rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.82rem;
-      color: var(--faint);
-    }
-    .links {
-      margin-top: 1.5rem;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.88rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem 1.4rem;
-      justify-content: center;
-    }
-    .links a { color: var(--link); }
-
-    /* ---------- Sections ---------- */
-    .section { padding: 2.4rem 0 1.2rem; }
-    .title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin-bottom: 1rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .section p { line-height: 1.6; color: var(--ink); margin-bottom: 0.9rem; }
-    .muted { color: var(--muted); }
-
-    /* ---------- Abstract ---------- */
-    .abstract {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.4rem 1.6rem;
-      font-size: 0.99rem;
-      line-height: 1.62;
-      text-align: justify;
-    }
-
-    /* ---------- Impact cards ---------- */
-    .impact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.2rem;
-      margin-top: 1.1rem;
-    }
-    .impact {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    .impact-img { width: 100%; display: block; border-bottom: 1px solid var(--border); }
-    .impact-body { padding: 0.9rem 1.1rem 1.05rem; }
-    .impact-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin-bottom: 0.35rem;
-    }
-    .impact-body p { font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin: 0; }
-
-    /* ---------- Tables ---------- */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.83rem;
-      margin: 1rem 0 1.4rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-    th, td { padding: 0.5rem 0.65rem; text-align: right; border-bottom: 1px solid var(--border); }
-    th:first-child, td:first-child { text-align: left; }
-    thead th { font-weight: 600; font-size: 0.78rem; letter-spacing: 0.02em; text-transform: uppercase; color: var(--muted); background: #fff; }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr.ref td { border-top: 2px solid var(--ink); font-weight: 600; }
-    td.good { color: #1a7a4a; font-weight: 600; }
-    td.bad { color: #b03a2e; font-weight: 600; }
-    td.worst { color: #8c1f13; font-weight: 700; }
-    .table-note { font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem; color: var(--faint); margin-top: -1rem; margin-bottom: 1.2rem; }
-
-    /* ---------- Footer ---------- */
-    footer {
-      margin-top: 3rem;
-      padding: 1.6rem 0 2.6rem;
-      border-top: 1px solid var(--border);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--faint);
-      text-align: center;
-    }
-
-    @media (max-width: 600px) {
-      .publication-title { font-size: 1.6rem; }
-      th, td { padding: 0.4rem 0.4rem; font-size: 0.74rem; }
-    }
-  </style>
-</head>
-<body>
-
-<section class="hero">
-  <div class="container has-text-centered">
-    <h1 class="publication-title">Compositional Lyapunov Certification of <strong>Regions of Attraction</strong><br>for Lossy Power Grids</h1>
-    <div class="tagline">A non-integrable vector cross term, an independent sum-of-squares cross-check, and a radius/shape decomposition of certified coverage.</div>
-    <div class="authors">Sehaj Randhir Singh</div>
-    <div class="affiliation">Independent researcher; partial affiliation with NYU Tandon School of Engineering</div>
-    <div class="links">
-      <a href="papers/nmi_paper.pdf">Nature Machine Intelligence format</a>
-      <a href="papers/ieee_paper.pdf">IEEE Transactions format</a>
-      <a href="https://github.com/sehajr-singhs/compositional-grid-certs">GitHub (code + data)</a>
-    </div>
-  </div>
+<section>
+  <h2>Summary</h2>
+  <p>Proving transient stability with a Lyapunov function runs into two walls. Line losses mean there is no analytic energy function, and verifying one function over the whole state costs exponentially more with every machine. Composition avoids the second wall: certify each machine and test one interconnection condition.</p>
+  <p>On the Kron-reduced lossy IEEE 39-bus system this work shows which composition scales, why a learned scalar correction can't fix the losses (the residual it would need to cancel is rotational), and what happened when the verifier behind the large-signal numbers was audited. The audit found three problems in how the certificate was assembled. After fixing them, the learned term's advantage on the 39-bus system is negligible, and an earlier coverage figure is retracted.</p>
+  <div class="stats"><div class="stat"><b>18 vs 4</b><span>states certified by dissipativity vs small-gain composition</span></div><div class="stat"><b>22.8%</b><span>certified, physics cross term (39-bus, audited)</span></div><div class="stat"><b>23.0%</b><span>certified, learned cross term (39-bus, audited)</span></div><div class="stat"><b>0</b><span>certified-unstable points</span></div></div>
 </section>
 
-<div class="container">
+<section>
+  <h2>What scales</h2>
+  <p>Keeping the sign of the network coupling matters. A decentralized dissipativity composition certifies the linearized interconnection on nested grounded subsystems up to 18 states, where worst-case small-gain composition fails beyond 4.</p><figure><img src="assets/f_composition.png" alt="Dissipativity composition certifies to 18 states, small gain to 4."></figure>
+</section>
+<section>
+  <h2>Why the learned term has to be a vector</h2>
+  <p>On a lossy network the transfer-conductance term isn't the gradient of any scalar potential, so a learned scalar correction to the energy function can't cancel it. The learned term goes into a vector cross term instead, which that obstruction doesn't apply to.</p>
+</section>
+<section>
+  <h2>The audit</h2>
+  <p>The interval arithmetic itself passed every check. The problems were in assembly: the sublevel threshold, the model the Monte-Carlo ground truth simulated, and floating-point and NaN handling. Every coverage number on this page is the corrected one. An earlier, higher coverage figure from before the audit is retracted, and the paper restates it so a reader can see what changed.</p>
+</section>
+<section>
+  <h2>What this is not</h2>
+  <p>The large-signal certificates hold on two-machine angle slices of the 39-bus system (the full relative-angle state only on the 9-bus system), at one operating point. They are energy-based certificates for a fixed controller, in simulation.</p>
+</section>
+<section>
+  <h2>Citation</h2>
+<pre>@misc{singh2026compositional,
+  title  = {Energy-Based Transient Stability Certificates on the Lossy IEEE 39-Bus System: Composition, Learned Cross Terms, and a Soundness Audit},
+  author = {Singh, Sehaj Randhir},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+</section>
 
-  <section class="section">
-    <div class="abstract">
-      Certifying the region of attraction (ROA) of a large, lossy power grid with a monolithic
-      Lyapunov function requires branch-and-bound (BaB) verification whose cost is exponential in
-      state dimension. We present a <em>compositional</em> certificate, evaluated on the IEEE New
-      England 39-bus test system Kron-reduced to its ten generator buses, that collapses an 18-D
-      relative phase space to a 9-D, angle-only verification problem via closed-form elimination of
-      the speed variables, making sound BaB tractable on a ten-generator benchmark at all. We give a
-      mechanistic diagnosis of why a scalar Lyapunov correction cannot compensate for lossy
-      (non-conservative) line coupling &mdash; its required correction field is measured to be
-      &asymp;98% rotational, hence has no scalar potential &mdash; and show that moving the
-      correction into a learned, non-integrable <em>vector</em> cross term resolves the obstruction,
-      reaching 24.8% certified coverage of the true ROA at 100% soundness, within 0.5 points of that
-      certificate family's own zero-relaxation ceiling. We cross-validate the entire pipeline with an
-      independently implemented, exact sum-of-squares (Positivstellensatz) certificate, which ties
-      the interval-BaB result on all three evaluation slices individually &mdash; to our knowledge the
-      first exact, non-interval-relaxed cross-check in this line of work. Finally, we show certified
-      coverage decomposes into two <em>independent</em> sub-problems &mdash; how far stability can be
-      proved (radius) and how well the proved region's geometry matches the true boundary (shape)
-      &mdash; and that a single convex quadratic program recovers a sound 86% relative coverage gain
-      on the shape sub-problem alone, invisible to six independent gradient-based searches that
-      optimized both sub-problems jointly. Both mechanisms transfer to a second, independently
-      constructed benchmark topology (the IEEE/WSCC 9-bus system). We report this decomposition,
-      together with eight independently designed negative results, as the paper's central
-      structural contribution.
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="title">Why this matters</h2>
-    <p>Neural Lyapunov certification of multi-machine power grids has been stuck near a small
-    handful of generators because sound branch-and-bound verification is exponential in state
-    dimension. This work shows the exponential wall is a <em>composition</em> problem, not a
-    fundamental verification limit: splitting the grid into per-generator subsystems and composing
-    local certificates with a single linear-algebra coupling test turns exponential cost into
-    low-order polynomial cost &mdash; while the thing that actually caps how much of the true region
-    gets certified is a specific, diagnosable obstruction (lossy coupling has no scalar potential),
-    not the compositional machinery itself.</p>
-
-    <div class="impact-grid">
-      <div class="impact">
-        <img class="impact-img" src="figs/fig2_cost_scaling.png" alt="Log-scale plot of monolithic versus compositional branch-and-bound leaf-box count from 2-D to 20-D state dimension.">
-        <div class="impact-body">
-          <div class="impact-num">Exponential to polynomial</div>
-          <p>Monolithic BaB explores 1.15&times;10&sup1;&#8309; leaf boxes at the full 20-D (10-generator)
-          system; the compositional certificate explores 1,640 &mdash; a measured 7.0&times;10&sup1;&#8308;&times;
-          reduction, with sound decentralized composition throughout.</p>
-        </div>
-      </div>
-      <div class="impact">
-        <img class="impact-img" src="figs/fig1_coverage.png" alt="Bar chart comparing physics-only and learned-cross-term BaB-proved coverage on the IEEE 39-bus and IEEE/WSCC 9-bus systems.">
-        <div class="impact-body">
-          <div class="impact-num">The mechanism transfers</div>
-          <p>The same learned vector cross term, trained once and reused unchanged, improves
-          coverage on a second, independently-built topology (IEEE/WSCC 9-bus, 3 machines) by
-          +38% relative &mdash; a larger gain than on the original 39-bus system.</p>
-        </div>
-      </div>
-      <div class="impact">
-        <img class="impact-img" src="figs/fig3_shape_radius.png" alt="Bar chart comparing classical transient-energy-function shape coverage against a convex QP shape fit, at the same proved radius, on three angle slices.">
-        <div class="impact-body">
-          <div class="impact-num">Radius and shape are separate questions</div>
-          <p>At the exact same already-proven radius, a single convex QP shape fit recovers +86%
-          relative coverage over the classical TEF sublevel-set shape &mdash; a gain six independent
-          gradient-based searches never found, because they optimized radius and shape jointly.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="title">Headline result: physics baseline vs. learned cross term</h2>
-    <p class="muted">100% soundness on every slice reported (0 certified-unstable points), dense Monte Carlo ground truth.</p>
-    <table>
-      <thead>
-        <tr><th>System</th><th>Generators</th><th>Physics-only coverage</th><th>Learned coverage</th><th>Relative gain</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>IEEE New England 39-bus</td><td>10 (Kron-reduced)</td><td>23.2%</td><td class="good">24.8%</td><td>+7%</td></tr>
-        <tr><td>IEEE/WSCC 9-bus</td><td>3 (independent topology)</td><td>23.4%</td><td class="good">32.3%</td><td>+38%</td></tr>
-      </tbody>
-    </table>
-
-    <h2 class="title">Independent cross-check: interval BaB vs. exact sum-of-squares</h2>
-    <p class="muted">SOS certificate implemented independently from the interval-BaB verifier, run on the same polynomial.</p>
-    <table>
-      <thead>
-        <tr><th>Verifier</th><th>Mean coverage (3 slices)</th><th>Contradictions</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Interval branch-and-bound</td><td>22.0%</td><td>&mdash;</td></tr>
-        <tr><td>Exact sum-of-squares (Positivstellensatz)</td><td>22.0%</td><td class="good">0</td></tr>
-      </tbody>
-    </table>
-    <div class="table-note">The two independently implemented verifiers tie on all three evaluation slices individually (e.g. 93.8&deg; vs. 93.6&deg; proved radius on one slice) &mdash; the first exact, non-interval-relaxed cross-check reported in this line of work.</div>
-  </section>
-
-  <section class="section">
-    <h2 class="title">Side exploration: how far does a genuinely different verifier scale?</h2>
-    <p>Independently of the compositional/BaB line above, we tested whether CROWN-based certified
-    training &mdash; a linear-relaxation bound-propagation verifier, fundamentally different from
-    interval BaB &mdash; could hold a fixed local Lyapunov certificate as the number of generators
-    included in a joint slice grows, reusing an existing, previously-validated CROWN pipeline
-    unchanged. This is a different question from the coverage numbers above (a local certified box
-    radius in normalized coordinates, not a fraction of the true ROA), reported here for completeness
-    and honesty about what did and did not scale.</p>
-    <table>
-      <thead>
-        <tr><th>Slice dimension</th><th>Generators</th><th>Certified &rho; (headline)</th><th>Independent cross-check &rho;</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>4-D</td><td>2</td><td>2.5</td><td>&mdash;</td></tr>
-        <tr><td>6-D</td><td>3</td><td>2.5</td><td class="bad">1.0 (partial gap)</td></tr>
-        <tr><td>8-D</td><td>4</td><td class="good">2.5</td><td class="good">2.5 (full agreement)</td></tr>
-        <tr><td>10-D</td><td>5</td><td class="bad">2.0 (dropped)</td><td class="bad">1.5</td></tr>
-      </tbody>
-    </table>
-    <div class="table-note">Single seed at each rung. The full-ceiling certificate holds cleanly through 8-D with the two verifiers in exact agreement, then degrades at 10-D &mdash; not from a training failure but from the input-space BaB verifier timing out at the full box, a bottleneck that would need activation-splitting &alpha;,&beta;-CROWN to push further, not more training.</div>
-  </section>
-
-  <section class="section">
-    <h2 class="title">What did not work</h2>
-    <p>Six independently designed architecture searches on the radius sub-problem &mdash; scalar
-    residuals, alternative parameterizations, global fields, joint shape+radius training among them
-    &mdash; all converged on the same 93&ndash;106&deg; ceiling for this certificate family, regardless
-    of verifier (interval BaB, SOS, adversarial search, or a zero-relaxation oracle). A margin-floor
-    training run that pushed structural LMI margins toward 100% of the physics baseline did not cost
-    coverage as expected; it mildly improved it. The trained field is robust to a &plusmn;15% loading
-    perturbation on two of three evaluation slices and collapses to 0&deg; on the third &mdash;
-    reported as a genuine mixed result, not smoothed into a single robustness claim. None of this is
-    hidden in the writeup: eight independently designed negative results are reported in full as part
-    of the paper's central contribution, not filtered out.</p>
-  </section>
-
+<footer>Numbers are from the audited paper linked above. The plant and equilibrium are the lossy 39-bus model distributed with Cui and Zhang's Lyapunov-regularized RL code.</footer>
 </div>
-
-<footer>
-  <div class="container">
-    Sehaj Randhir Singh &middot; Independent researcher; partial affiliation with NYU Tandon School of Engineering<br>
-    <a href="https://github.com/sehajr-singhs/compositional-grid-certs">github.com/sehajr-singhs/compositional-grid-certs</a>
-  </div>
-</footer>
-
-</body>
-</html>
+</body></html>
