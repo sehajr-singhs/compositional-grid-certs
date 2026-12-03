@@ -49,30 +49,38 @@ footer a { color: var(--mute); }
   <div class="btns"><a href="https://sehajr-singhs.github.io/papers/compositional-transient-certificates-audit.pdf">Paper</a><a class="ghost" href="https://github.com/sehajr-singhs/compositional-grid-certs">Code</a></div>
 </header>
 
-<figure><img src="assets/f_audit_coverage.png" alt="Certified share of stable initial states after the soundness audit."><figcaption>After the audit, on three two-machine angle slices of the 39-bus system the learned cross term certifies 23.0% of stable initial states against 22.8% for the physics term, a negligible gain. On the WSCC 9-bus system, where the slice is the full relative-angle state, it is 29.8% against 23.8%. Zero certified-unstable points in every case.</figcaption></figure>
+<figure><img src="assets/f_audit_coverage.png" alt="Certified share of stable initial states after the soundness audit."><figcaption>After the audit: on three two-machine angle slices of the 39-bus system the learned cross term certifies 23.0% of stable initial states against 22.8% for the physics term, a negligible gain. On the WSCC 9-bus system, where the slice is the full relative-angle state, it is 29.8% against 23.8%. Zero certified-unstable points everywhere.</figcaption></figure>
 
 <section>
   <h2>Summary</h2>
-  <p>Proving transient stability with a Lyapunov function runs into two walls. Line losses mean there is no analytic energy function, and verifying one function over the whole state costs exponentially more with every machine. Composition avoids the second wall: certify each machine and test one interconnection condition.</p>
-  <p>On the Kron-reduced lossy IEEE 39-bus system this work shows which composition scales, why a learned scalar correction can't fix the losses (the residual it would need to cancel is rotational), and what happened when the verifier behind the large-signal numbers was audited. The audit found three problems in how the certificate was assembled. After fixing them, the learned term's advantage on the 39-bus system is negligible, and an earlier coverage figure is retracted.</p>
+  <p>After a fault, a grid has to swing back into step, and a Lyapunov function is how you prove it will without simulating every case. Two walls stand in the way. Line losses mean there is no analytic energy function, and proving one learned function over the whole state costs exponentially more with every machine.</p>
+  <p>Composition gets around the second wall: certify each machine on its own and test one condition on how they're coupled. On the Kron-reduced lossy IEEE 39-bus system this work shows which composition actually scales, why a learned correction for the losses has to be a vector and not a potential, and what happened when I audited the verifier behind my own large-signal numbers.</p>
   <div class="stats"><div class="stat"><b>18 vs 4</b><span>states certified by dissipativity vs small-gain composition</span></div><div class="stat"><b>22.8%</b><span>certified, physics cross term (39-bus, audited)</span></div><div class="stat"><b>23.0%</b><span>certified, learned cross term (39-bus, audited)</span></div><div class="stat"><b>0</b><span>certified-unstable points</span></div></div>
 </section>
 
 <section>
+  <h2>Monolithic vs compositional</h2>
+  <figure><img src="assets/d_compose.png" alt="Monolithic verification over 20 states versus ten local certificates plus one interconnection test."></figure><p>The Kron-reduced coupling of the 39-bus system is fully dense, so the savings can't come from sparsity. They come from structure: each generator's local certificate is a two-state problem, and the interconnection is one linear-algebra test on the coupling matrix.</p>
+</section>
+<section>
   <h2>What scales</h2>
-  <p>Keeping the sign of the network coupling matters. A decentralized dissipativity composition certifies the linearized interconnection on nested grounded subsystems up to 18 states, where worst-case small-gain composition fails beyond 4.</p><figure><img src="assets/f_composition.png" alt="Dissipativity composition certifies to 18 states, small gain to 4."></figure>
+  <figure><img src="assets/f_composition.png" alt="Dissipativity composition certifies to 18 states, small gain to 4."></figure><p>Worst-case small-gain composition treats the coupling as an adversary and fails beyond 4 states. Dissipativity composition keeps the sign of the network coupling, and certifies the linearized interconnection on nested grounded subsystems up to 18 states.</p>
 </section>
 <section>
   <h2>Why the learned term has to be a vector</h2>
-  <p>On a lossy network the transfer-conductance term isn't the gradient of any scalar potential, so a learned scalar correction to the energy function can't cancel it. The learned term goes into a vector cross term instead, which that obstruction doesn't apply to.</p>
+  <figure><img src="assets/d_rotational.png" alt="Schematic of a gradient field versus a rotational field."></figure><p>On a lossy network the transfer-conductance term isn't the gradient of any scalar potential, so a learned scalar correction to the energy function can't cancel what the losses add. The residual is rotational. The learned term goes into a vector cross term instead, which that obstruction doesn't apply to.</p>
 </section>
 <section>
   <h2>The audit</h2>
-  <p>The interval arithmetic itself passed every check. The problems were in assembly: the sublevel threshold, the model the Monte-Carlo ground truth simulated, and floating-point and NaN handling. Every coverage number on this page is the corrected one. An earlier, higher coverage figure from before the audit is retracted, and the paper restates it so a reader can see what changed.</p>
+  <figure><img src="assets/d_audit.png" alt="Three problems found in how the certificate was assembled, and the corrected coverage."></figure><p>The interval arithmetic itself passed every check. The problems were in assembly: the sublevel threshold, the model the Monte-Carlo ground truth simulated, and floating-point and NaN handling. Every coverage number on this page is the corrected one. An earlier, higher coverage figure from before the audit is retracted, and the paper restates it so a reader can see exactly what changed.</p>
+</section>
+<section>
+  <h2>Results</h2>
+  <table><tr><th>System</th><th>Physics cross term</th><th>Learned cross term</th><th>Certified-unstable</th></tr><tr><td>IEEE 39-bus (3 two-machine slices)</td><td>22.8%</td><td>23.0%</td><td>0</td></tr><tr><td>WSCC 9-bus (full relative-angle state)</td><td>23.8%</td><td>29.8%</td><td>0</td></tr></table>
 </section>
 <section>
   <h2>What this is not</h2>
-  <p>The large-signal certificates hold on two-machine angle slices of the 39-bus system (the full relative-angle state only on the 9-bus system), at one operating point. They are energy-based certificates for a fixed controller, in simulation.</p>
+  <p>The large-signal certificates hold on two-machine angle slices of the 39-bus system (the full relative-angle state only on the 9-bus system), at one operating point, for a fixed controller, in simulation. The linearized composition result is about the linearized interconnection.</p>
 </section>
 <section>
   <h2>Citation</h2>
